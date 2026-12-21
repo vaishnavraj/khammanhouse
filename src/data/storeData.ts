@@ -1,3 +1,9 @@
+import dishKhamanImg from '../assets/images/dish_khaman_1797867755916.jpg';
+import dishKhandviImg from '../assets/images/dish_khandvi_1797867756847.jpg';
+import dishPatraImg from '../assets/images/dish_patra_1797867756613.jpg';
+import dishSevKhamaniImg from '../assets/images/dish_sev_khamani_1797867755322.jpg';
+import dishPartyBoxImg from '../assets/images/dish_party_box_1797867757908.jpg';
+
 export type DishCategory = 'khaman' | 'khandvi' | 'patra' | 'combo';
 
 export interface Dish {
@@ -88,7 +94,7 @@ export const DISHES: Dish[] = [
     batchTime: 'Batch 08:30 AM',
     description:
       'Coarse-ground chana dal steamed to a tender crumb, tempered with mustard seeds, hing, and fresh green chutney.',
-    image: '/src/assets/images/dish_khaman_1797867755916.jpg',
+    image: dishKhamanImg,
     imageAlt: 'Steamed Vati Dal Khaman with mustard seeds, curry leaves, and green mint chutney',
     defaultKg: 1,
   },
@@ -100,7 +106,7 @@ export const DISHES: Dish[] = [
     batchTime: 'Batch 08:40 AM',
     description:
       'Thin, silky gram-flour and buttermilk ribbons rolled by hand with toasted sesame, grated coconut, and coriander.',
-    image: '/src/assets/images/dish_khandvi_1797867756847.jpg',
+    image: dishKhandviImg,
     imageAlt: 'Hand-rolled golden Gujarati Khandvi garnished with sesame seeds and fresh coconut',
     defaultKg: 0.5,
   },
@@ -112,7 +118,7 @@ export const DISHES: Dish[] = [
     batchTime: 'Batch 08:20 AM',
     description:
       'Tender colocasia leaves layered with sweet-tangy tamarind jaggery besan paste, steamed and crisp-tempered in sesame.',
-    image: '/src/assets/images/dish_patra_1797867756613.jpg',
+    image: dishPatraImg,
     imageAlt: 'Gujarati Spiced Patra pinwheels layered with tamarind jaggery besan paste and sesame',
     defaultKg: 1,
   },
@@ -124,7 +130,7 @@ export const DISHES: Dish[] = [
     batchTime: 'Batch 08:35 AM',
     description:
       'Crumbled spiced chana dal khaman tossed with garlic-green chili tempering, packed separately with nylon sev and pomegranate.',
-    image: '/src/assets/images/dish_sev_khamani_1797867755322.jpg',
+    image: dishSevKhamaniImg,
     imageAlt: 'Surti Sev Khamani topped with fine nylon sev and ruby pomegranate arils',
     defaultKg: 1,
   },
@@ -136,7 +142,7 @@ export const DISHES: Dish[] = [
     batchTime: 'Fresh Hourly',
     description:
       '1 kg Vati Dal Khaman + 1 kg Hand-Rolled Khandvi + 1 kg Spiced Patra, packed in thermal foil trays with mint & tamarind chutneys.',
-    image: '/src/assets/images/dish_party_box_1797867757908.jpg',
+    image: dishPartyBoxImg,
     imageAlt: 'Amdavad Trio Farsan Party Box with Khaman, Khandvi, Patra, mint and tamarind chutneys',
     defaultKg: 3,
     fixedKg: 3,
@@ -248,7 +254,7 @@ export const PARTY_BULK_ITEMS = [
     shortName: 'Vati Dal Khaman',
     rate: 260,
     note: '₹260/kg · Includes green & tamarind chutney',
-    image: '/src/assets/images/dish_khaman_1797867755916.jpg',
+    image: dishKhamanImg,
     defaultKg: 10,
   },
   {
@@ -257,7 +263,7 @@ export const PARTY_BULK_ITEMS = [
     shortName: 'Hand-Rolled Khandvi',
     rate: 320,
     note: '₹320/kg · Tempered with sesame & coconut',
-    image: '/src/assets/images/dish_khandvi_1797867756847.jpg',
+    image: dishKhandviImg,
     defaultKg: 5,
   },
   {
@@ -266,7 +272,7 @@ export const PARTY_BULK_ITEMS = [
     shortName: 'Spiced Patra',
     rate: 280,
     note: '₹280/kg · Tamarind-jaggery steamed rolls',
-    image: '/src/assets/images/dish_patra_1797867756613.jpg',
+    image: dishPatraImg,
     defaultKg: 5,
   },
 ];
