@@ -1,0 +1,6 @@
+{
+  "name": "Khaman & Co. Ahmedabad",
+  "description": "Fresh Gujarati farsan ordered by the kilogram, previous-day party pre-booking, Ahmedabad zone delivery checkout, and live kitchen-to-door order tracking.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

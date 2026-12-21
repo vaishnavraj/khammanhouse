@@ -1,0 +1,595 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Shop &amp; Kg Ordering — Khaman &amp; Co. Ahmedabad</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a783b8dad6a8ddb4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#87200A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A83820',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#3C1C00',
+        'tertiary': '#004C6A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#00658C',
+        'on-tertiary-container': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F6',
+        'on-background': '#251916',
+        'surface': '#FFF8F6',
+        'surface-dim': '#ECD5D0',
+        'surface-bright': '#FFF8F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0ED',
+        'surface-container': '#FFE9E5',
+        'surface-container-high': '#FAE3DE',
+        'surface-container-highest': '#F4DED9',
+        'on-surface': '#251916',
+        'surface-variant': '#FCDBD4',
+        'on-surface-variant': '#58423D',
+        'outline': '#8B716B',
+        'outline-variant': '#DFC0B9',
+        'inverse-surface': '#3B2D2A',
+        'inverse-on-surface': '#FFEDE9',
+        'inverse-primary': '#FFB4A4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared App Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="ShopMenu.html" class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-headline text-title-md" data-design-text-token="title-md">K</span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Khaman &amp; Co.</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ahmedabad Kitchen</span>
+            </div>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="ShopMenu.html" aria-current="page" class="px-gutter-md py-2 rounded-sm bg-surface-container text-primary font-body text-label-lg" data-design-text-token="label-lg">Shop Menu</a>
+            <a href="../party-prebook/PartyPreBook.html" class="px-gutter-md py-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Party Pre-Book</a>
+            <a href="../checkout-zones/CheckoutZones.html" class="px-gutter-md py-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Ahmedabad Zones</a>
+            <a href="../order-tracking/OrderTracking.html" class="px-gutter-md py-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Track Order</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <!-- COMPONENT: chip-with-icon -->
+          <button id="header-zone-btn" data-component-id="chip-with-icon" data-component-type="chip" data-component-variant="with-icon" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant hover:bg-surface-container font-body text-label-md transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">location_on</span>
+            <span id="header-zone-label" data-design-text-token="label-md">Navrangpura · ₹30</span>
+          </button>
+
+          <a href="../checkout-zones/CheckoutZones.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-primary text-on-primary font-body text-label-md hover:bg-primary-container transition-colors duration-state-change">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shopping_bag</span>
+            <span id="header-bag-label" class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2.5 kg · ₹680</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Live Kitchen Dispatch Strip -->
+    <div class="bg-surface-container-low border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl py-3 flex flex-wrap items-center justify-between gap-gutter-md">
+        <div class="flex items-center gap-gutter-md">
+          <!-- COMPONENT: badge-success -->
+          <span data-component-id="badge-success" data-component-type="badge" data-component-variant="success" role="status" class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-body text-label-sm">
+            <span class="w-1.5 h-1.5 rounded-full bg-success" aria-hidden="true"></span>
+            <span data-design-text-token="label-sm">Steaming Batch #14</span>
+          </span>
+          <p class="font-body text-body-md text-on-surface" data-design-text-token="body-md">
+            Navrangpura Central Kitchen · Next dispatch in <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">18 mins</span>
+          </p>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <span class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Planning a gathering tomorrow?</span>
+          <a href="../party-prebook/PartyPreBook.html" class="inline-flex items-center gap-1 font-body text-label-md text-primary hover:underline" data-design-text-token="label-md">
+            <span>Pre-book party trays by 8:00 PM</span>
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">arrow_forward</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-xl py-gutter-xl">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Menu & Kg Ordering (8 columns) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Page Title & Quick Zone Selector -->
+          <div class="flex flex-col gap-gutter-md border-b border-outline-variant pb-gutter-lg">
+            <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+              <div>
+                <h1 class="font-headline text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Fresh Farsan by the Kilo</h1>
+                <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                  Steamed hourly in Navrangpura. Pick exact kilogram portions with transparent Ahmedabad zone delivery.
+                </p>
+              </div>
+            </div>
+
+            <!-- Category Filter Chips -->
+            <div class="flex flex-wrap items-center gap-gutter-sm" role="tablist" aria-label="Dish categories">
+              <button type="button" data-filter="all" aria-pressed="true" class="filter-btn px-gutter-md py-1.5 rounded-sm bg-primary text-on-primary font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">All Farsan</button>
+              <button type="button" data-filter="khaman" aria-pressed="false" class="filter-btn px-gutter-md py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Steamed Khaman</button>
+              <button type="button" data-filter="khandvi" aria-pressed="false" class="filter-btn px-gutter-md py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Hand-Rolled Khandvi</button>
+              <button type="button" data-filter="patra" aria-pressed="false" class="filter-btn px-gutter-md py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Spiced Patra</button>
+              <button type="button" data-filter="combo" aria-pressed="false" class="filter-btn px-gutter-md py-1.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant hover:bg-surface-container-low font-body text-label-md transition-colors duration-state-change" data-design-text-token="label-md">Party Boxes</button>
+            </div>
+          </div>
+
+          <!-- 2-Column Dish Grid -->
+          <div id="menu-grid" class="grid grid-cols-1 md:grid-cols-2 gap-gutter-lg items-stretch">
+
+            <!-- Dish 1: Vati Dal Khaman -->
+            <article data-category="khaman" data-dish-id="vati-khaman" data-dish-name="Vati Dal Khaman" data-rate="260" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card h-full bg-surface-container-lowest border border-outline-variant rounded overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrAgHDc244L9TGUzG_hW5Sv_nuyNQ5B1ivo7KnIm2H1_A0rvlHpf-TUBwNCShyfEfvB2tRKrgSmY91GLfHi0qxO4w-me55ebTwpUL1ZTpQV0UdlpkBb0tqDrfN5dcFlGiUV4X5O_bnd0m0FB7t2CaddmJOf21HqZuIw7rCOiUBesnSYuPF-MWmq-8BdDgt6BSzzhdBmGuypELyMZCNsV-O1KNBBtc3KqA6B0tGPfnnMb05aV_zE" alt="Steamed Vati Dal Khaman with mustard and curry leaves" class="w-full h-full object-cover" data-stitch-original-src="157c0961a0a67ea8===../../images/dish_khaman.jpg">
+                  <span class="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Batch 08:30 AM</span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Vati Dal Khaman</h2>
+                    <span class="font-mono text-mono-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">₹260/kg</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Coarse-ground chana dal steamed to a tender crumb, tempered with mustard seeds, hing, and fresh green chutney.
+                  </p>
+                </div>
+              </div>
+              <div class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Select Weight</span>
+                  <div class="flex items-center gap-1" role="group" aria-label="Weight options for Vati Dal Khaman">
+                    <button type="button" data-kg="0.5" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">0.5 kg</button>
+                    <button type="button" data-kg="1" class="kg-pill px-2.5 py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">1 kg</button>
+                    <button type="button" data-kg="2" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">2 kg</button>
+                    <button type="button" data-kg="5" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">5 kg</button>
+                  </div>
+                </div>
+                <button type="button" class="add-dish-btn w-full py-2.5 px-gutter-md rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change flex items-center justify-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" data-original-icon="add_shopping_bag">circle</span>
+                  <span class="btn-label" data-design-text-token="label-lg">Add 1 kg · ₹260</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Dish 2: Hand-Rolled Khandvi -->
+            <article data-category="khandvi" data-dish-id="khandvi" data-dish-name="Hand-Rolled Khandvi" data-rate="320" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card h-full bg-surface-container-lowest border border-outline-variant rounded overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrATgucx3KYV5Z1oqwXCEzfDDNdA_Wmjxdip0T-Zjnok9vLPKthnzkk66qq5AxmWeQp_iq4SASts0F2jM235GWwaqEXNmSjX2C8UG7vGBxT5YJ63BZvrTjAU6pImf3fJwPLLOT3aQRMPTNTQ7DNdK527vl5ENViSWW8IrSL9AsRqsUL6yib9lCNM_Qs13zxZINY3TELghULMHvcmQXxUEiKCUEoKbA5IfASI7ddlKvbZMqXdiSgiSQ" alt="Hand-Rolled Gujarati Khandvi with sesame and coconut" class="w-full h-full object-cover" data-stitch-original-src="05ae2dddcd58b1ae===../../images/dish_khandvi.jpg">
+                  <span class="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Batch 08:40 AM</span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Hand-Rolled Khandvi</h2>
+                    <span class="font-mono text-mono-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">₹320/kg</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Thin, silky gram-flour and buttermilk ribbons rolled by hand with toasted sesame, grated coconut, and coriander.
+                  </p>
+                </div>
+              </div>
+              <div class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Select Weight</span>
+                  <div class="flex items-center gap-1" role="group" aria-label="Weight options for Hand-Rolled Khandvi">
+                    <button type="button" data-kg="0.5" class="kg-pill px-2.5 py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">0.5 kg</button>
+                    <button type="button" data-kg="1" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">1 kg</button>
+                    <button type="button" data-kg="2" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">2 kg</button>
+                    <button type="button" data-kg="5" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">5 kg</button>
+                  </div>
+                </div>
+                <button type="button" class="add-dish-btn w-full py-2.5 px-gutter-md rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change flex items-center justify-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" data-original-icon="add_shopping_bag">circle</span>
+                  <span class="btn-label" data-design-text-token="label-lg">Add 0.5 kg · ₹160</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Dish 3: Spiced Patra -->
+            <article data-category="patra" data-dish-id="patra" data-dish-name="Spiced Patra (Alu Vadi)" data-rate="280" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card h-full bg-surface-container-lowest border border-outline-variant rounded overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrDMvnXexVus178b6PCz7sTSBtQeo_KDtF-747ib6PtWz3kAyI42NGTD6q8g_yMocw3EhUZZFyjiz-cT27e4Pj0bl7FcrvAcJdVrOzUfhzZGHyq_sCrFLHWdsm5cQkQRXMHeTbu5qUEB7EchoT0gdy0DymstVFCTvG2EWjvl9EQHQKUQLThATj4MXp2p2mV-sXHeYwHVJvpeDqZwu7DY6Xp4Fi1vcmT88qlR693yyQaSSoMgzBQ" alt="Gujarati Spiced Patra pinwheels with sesame" class="w-full h-full object-cover" data-stitch-original-src="d9442b970bc1b1ab===../../images/dish_patra.jpg">
+                  <span class="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Batch 08:20 AM</span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Spiced Patra (Alu Vadi)</h2>
+                    <span class="font-mono text-mono-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">₹280/kg</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Tender colocasia leaves layered with sweet-tangy tamarind jaggery besan paste, steamed and crisp-tempered in sesame.
+                  </p>
+                </div>
+              </div>
+              <div class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Select Weight</span>
+                  <div class="flex items-center gap-1" role="group" aria-label="Weight options for Spiced Patra">
+                    <button type="button" data-kg="0.5" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">0.5 kg</button>
+                    <button type="button" data-kg="1" class="kg-pill px-2.5 py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">1 kg</button>
+                    <button type="button" data-kg="2" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">2 kg</button>
+                    <button type="button" data-kg="5" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">5 kg</button>
+                  </div>
+                </div>
+                <button type="button" class="add-dish-btn w-full py-2.5 px-gutter-md rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change flex items-center justify-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" data-original-icon="add_shopping_bag">circle</span>
+                  <span class="btn-label" data-design-text-token="label-lg">Add 1 kg · ₹280</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Dish 4: Sev Khamani -->
+            <article data-category="khaman" data-dish-id="sev-khamani" data-dish-name="Surti Sev Khamani" data-rate="290" data-component-id="card-action" data-component-type="card" data-component-variant="action" class="dish-card h-full bg-surface-container-lowest border border-outline-variant rounded overflow-hidden flex flex-col justify-between">
+              <div>
+                <div class="relative aspect-[4/3] bg-surface-container-low overflow-hidden">
+                  <img src="https://lh3.googleusercontent.com/aida/ALJJyrBwsOPrl21lGcYVDI4I9xYYEaOGJx4ZeVLiCsNLEYTa7kcLZgQj7K6TM6Ehj51AFLVEghgk_vKZEHl1vem7tXTjXNgAvQw5v362NioiYq2tTuf308HrHVfZZfXcBm98-ae74NgpuL0bOyMvPZ39Ba8BcINuxi5scpDVnoPc-ByQzTccEvfrmT-lKg1k_FnvsMB9PHBU_yUHfOTXqXzP-CV2BDPC2-unVd37szf_KOMs9vr1xay7_uPFiVk" alt="Surti Sev Khamani with pomegranate and fine sev" class="w-full h-full object-cover" data-stitch-original-src="55ec1ede45a2a2c3===../../images/dish_sev_khamani.jpg">
+                  <span class="absolute top-3 left-3 px-2 py-0.5 rounded-sm bg-surface-container-lowest text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">Batch 08:35 AM</span>
+                </div>
+                <div class="p-gutter-md flex flex-col gap-gutter-sm">
+                  <div class="flex items-start justify-between gap-gutter-sm">
+                    <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Surti Sev Khamani</h2>
+                    <span class="font-mono text-mono-md text-primary tabular-nums whitespace-nowrap" data-design-text-token="mono-md">₹290/kg</span>
+                  </div>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    Crumbled spiced chana dal khaman tossed with garlic-green chili tempering, packed separately with nylon sev and pomegranate.
+                  </p>
+                </div>
+              </div>
+              <div class="px-gutter-md pb-gutter-md pt-gutter-sm border-t border-outline-variant flex flex-col gap-gutter-sm">
+                <div class="flex items-center justify-between gap-gutter-xs">
+                  <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Select Weight</span>
+                  <div class="flex items-center gap-1" role="group" aria-label="Weight options for Surti Sev Khamani">
+                    <button type="button" data-kg="0.5" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">0.5 kg</button>
+                    <button type="button" data-kg="1" class="kg-pill px-2.5 py-1 rounded-sm bg-primary text-on-primary font-mono text-mono-sm tabular-nums">1 kg</button>
+                    <button type="button" data-kg="2" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">2 kg</button>
+                    <button type="button" data-kg="5" class="kg-pill px-2.5 py-1 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-mono text-mono-sm tabular-nums">5 kg</button>
+                  </div>
+                </div>
+                <button type="button" class="add-dish-btn w-full py-2.5 px-gutter-md rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change flex items-center justify-center gap-gutter-xs">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true" data-original-icon="add_shopping_bag">circle</span>
+                  <span class="btn-label" data-design-text-token="label-lg">Add 1 kg · ₹290</span>
+                </button>
+              </div>
+            </article>
+
+            <!-- Dish 5: Amdavad Trio Tasting Box (3 kg) -->
+            <article data-category="combo" data-dish-id="trio-box" data-dish-name="Amdavad Trio Box (3 kg)" data-rate="270" data-component-id="card-featured-combo" data-component-type="card" data-component-variant="featured" class="dish-card md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded overflow-hidden grid grid-cols-1 md:grid-cols-12">
+              <div class="md:col-span-5 aspect-[4/3] md:aspect-auto bg-surface-container-low overflow-hidden">
+                <img src="https://lh3.googleusercontent.com/aida/ALJJyrBsf4ke0ivXIt8cOA3jINgtpeLjMyA_3-78jCAZ59Kz6KUcns7PHQq_0khOQcebq3mPUtrXZQ7bDZCsKa1OjCRAGAKogA9UgdWSULA6UVbaY5w0eQ_bblq7s95v_Lkx4SJ6ijilmWW_I4Gue_rrwOYMHF8AFbJbOzS8R0kmjAdvlCkXkb39Bns4uF681T_Q6AVaaWK_VtPHnkZQwDOPNTliUub25MknbKpqYSeFiD183tIA41bgnMlf" alt="Amdavad Trio Farsan Box with Khaman, Khandvi, and Patra" class="w-full h-full object-cover" data-stitch-original-src="dacea7f84d519d94===../../images/dish_party_box.jpg">
+              </div>
+              <div class="md:col-span-7 p-gutter-lg flex flex-col justify-between gap-gutter-md">
+                <div class="flex flex-col gap-gutter-sm">
+                  <div class="flex items-center justify-between gap-gutter-sm">
+                    <span class="px-2 py-0.5 rounded-sm bg-warning-container text-on-warning-container font-body text-label-sm" data-design-text-token="label-sm">Host Favorite · Serves 12–15</span>
+                    <span class="font-mono text-mono-md text-primary tabular-nums" data-design-text-token="mono-md">₹810 / 3 kg box</span>
+                  </div>
+                  <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Amdavad Trio Box (1 kg each)</h2>
+                  <p class="font-body text-body-md text-on-surface-variant text-pretty" data-design-text-token="body-md">
+                    1 kg Vati Dal Khaman + 1 kg Hand-Rolled Khandvi + 1 kg Spiced Patra, packed in thermal foil trays with mint &amp; tamarind chutneys.
+                  </p>
+                </div>
+                <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-sm border-t border-outline-variant">
+                  <span class="font-mono text-mono-sm text-success tabular-nums" data-design-text-token="mono-sm">Qualifies for Free Central &amp; West Zone Delivery</span>
+                  <button type="button" data-fixed-kg="3" class="add-fixed-btn px-gutter-lg py-2.5 rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change">
+                    <span data-design-text-token="label-lg">Add 3 kg Box · ₹810</span>
+                  </button>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </div>
+
+        <!-- Right: Sticky Kg Order Bag & Ahmedabad Zone Estimator (4 columns) -->
+        <aside class="lg:col-span-4 lg:sticky lg:top-24 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between border-b border-outline-variant pb-gutter-sm">
+            <div>
+              <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Your Kg Order Bag</h2>
+              <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Instant dispatch · Navrangpura Kitchen</p>
+            </div>
+            <span id="bag-total-kg-badge" class="px-2.5 py-1 rounded-sm bg-surface-container text-primary font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2.5 kg</span>
+          </div>
+
+          <!-- Ahmedabad Region Selector -->
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm">
+            <label for="zone-select" class="font-body text-label-md text-on-surface flex items-center justify-between" data-design-text-token="label-md">
+              <span>Ahmedabad Delivery Region</span>
+              <span id="zone-eta" class="font-mono text-mono-sm text-on-surface-variant" data-design-text-token="mono-sm">25–35 mins</span>
+            </label>
+            <select id="zone-select" class="w-full px-3 py-2 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-body-md focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+              <option value="central" data-fee="30" data-free-kg="3" data-eta="25–35 mins" data-label="Navrangpura">Central (Navrangpura, CG Rd) — ₹30</option>
+              <option value="west" data-fee="45" data-free-kg="4" data-eta="35–45 mins" data-label="Satellite">West (Satellite, Vastrapur, Bodakdev) — ₹45</option>
+              <option value="southwest" data-fee="50" data-free-kg="4" data-eta="40–50 mins" data-label="Prahlad Nagar">South-West (Prahlad Nagar, SG Hwy) — ₹50</option>
+              <option value="outerwest" data-fee="65" data-free-kg="5" data-eta="50–65 mins" data-label="Bopal">Outer West (Bopal, South Bopal) — ₹65</option>
+              <option value="north" data-fee="60" data-free-kg="5" data-eta="45–60 mins" data-label="Sabarmati">North (Sabarmati, Chandkheda) — ₹60</option>
+              <option value="east" data-fee="55" data-free-kg="5" data-eta="45–55 mins" data-label="Maninagar">East (Maninagar, Kankaria) — ₹55</option>
+            </select>
+            <p id="free-delivery-hint" class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Add <span class="font-mono text-mono-sm text-primary tabular-nums">0.5 kg</span> more for free Central Zone delivery.
+            </p>
+          </div>
+
+          <!-- Cart Items List -->
+          <ul id="bag-items" class="flex flex-col divide-y divide-outline-variant">
+            <li class="py-3 flex items-center justify-between gap-gutter-sm" data-item-id="vati-khaman">
+              <div>
+                <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Vati Dal Khaman</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1.0 kg × ₹260/kg</p>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹260</span>
+            </li>
+            <li class="py-3 flex items-center justify-between gap-gutter-sm" data-item-id="khandvi">
+              <div>
+                <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Hand-Rolled Khandvi</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.5 kg × ₹320/kg</p>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹160</span>
+            </li>
+            <li class="py-3 flex items-center justify-between gap-gutter-sm" data-item-id="patra">
+              <div>
+                <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Spiced Patra (Alu Vadi)</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1.0 kg × ₹280/kg</p>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹280</span>
+            </li>
+          </ul>
+
+          <!-- Totals -->
+          <div class="border-t border-outline-variant pt-gutter-md flex flex-col gap-gutter-xs">
+            <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+              <span data-design-text-token="body-md">Items Subtotal (<span id="summary-kg">2.5 kg</span>)</span>
+              <span id="summary-subtotal" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹700</span>
+            </div>
+            <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+              <span data-design-text-token="body-md">Ahmedabad Zone Delivery</span>
+              <span id="summary-delivery" class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹30</span>
+            </div>
+            <div class="flex items-center justify-between pt-gutter-sm mt-gutter-xs border-t border-outline-variant">
+              <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Total Payable</span>
+              <span id="summary-total" class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">₹730</span>
+            </div>
+          </div>
+
+          <a href="../checkout-zones/CheckoutZones.html" class="w-full py-3 px-gutter-lg rounded-sm bg-primary text-on-primary font-body text-label-lg hover:bg-primary-container transition-colors duration-state-change text-center" data-design-text-token="label-lg">
+            Proceed to Ahmedabad Checkout
+          </a>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    (function () {
+      const state = {
+        bag: [
+          { id: 'vati-khaman', name: 'Vati Dal Khaman', kg: 1.0, rate: 260 },
+          { id: 'khandvi', name: 'Hand-Rolled Khandvi', kg: 0.5, rate: 320 },
+          { id: 'patra', name: 'Spiced Patra (Alu Vadi)', kg: 1.0, rate: 280 }
+        ],
+        zoneFee: 30,
+        freeKg: 3,
+        zoneLabel: 'Navrangpura',
+        zoneEta: '25–35 mins'
+      };
+
+      function renderBag() {
+        const list = document.getElementById('bag-items');
+        const totalKg = state.bag.reduce((acc, item) => acc + item.kg, 0);
+        const subtotal = state.bag.reduce((acc, item) => acc + Math.round(item.kg * item.rate), 0);
+        const delivery = totalKg >= state.freeKg ? 0 : state.zoneFee;
+        const total = subtotal + delivery;
+
+        list.innerHTML = state.bag.map(item => `
+          <li class="py-3 flex items-center justify-between gap-2">
+            <div>
+              <p class="font-body text-label-lg text-on-surface">${item.name}</p>
+              <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums">${item.kg.toFixed(1)} kg × ₹${item.rate}/kg</p>
+            </div>
+            <span class="font-mono text-mono-md text-on-surface tabular-nums">₹${Math.round(item.kg * item.rate)}</span>
+          </li>
+        `).join('');
+
+        document.getElementById('bag-total-kg-badge').textContent = `${totalKg.toFixed(1)} kg`;
+        document.getElementById('summary-kg').textContent = `${totalKg.toFixed(1)} kg`;
+        document.getElementById('summary-subtotal').textContent = `₹${subtotal}`;
+        document.getElementById('summary-delivery').textContent = delivery === 0 ? 'FREE' : `₹${delivery}`;
+        document.getElementById('summary-total').textContent = `₹${total}`;
+        document.getElementById('header-bag-label').textContent = `${totalKg.toFixed(1)} kg · ₹${total}`;
+        document.getElementById('header-zone-label').textContent = `${state.zoneLabel} · ${delivery === 0 ? 'Free' : '₹' + state.zoneFee}`;
+
+        const remaining = Math.max(0, state.freeKg - totalKg);
+        const hint = document.getElementById('free-delivery-hint');
+        if (remaining === 0) {
+          hint.innerHTML = `<span class="text-success font-medium">Free ${state.zoneLabel} Zone delivery unlocked!</span>`;
+        } else {
+          hint.innerHTML = `Add <span class="font-mono text-mono-sm text-primary tabular-nums">${remaining.toFixed(1)} kg</span> more for free ${state.zoneLabel} Zone delivery.`;
+        }
+      }
+
+      document.querySelectorAll('.dish-card').forEach(card => {
+        let selectedKg = parseFloat(card.querySelector('.kg-pill.bg-primary')?.dataset.kg || '1');
+        const rate = parseFloat(card.dataset.rate);
+        const pills = card.querySelectorAll('.kg-pill');
+        const addBtn = card.querySelector('.add-dish-btn');
+
+        pills.forEach(pill => {
+          pill.addEventListener('click', () => {
+            selectedKg = parseFloat(pill.dataset.kg);
+            pills.forEach(p => {
+              p.classList.remove('bg-primary', 'text-on-primary');
+              p.classList.add('bg-surface-container-low', 'text-on-surface', 'border', 'border-outline-variant');
+            });
+            pill.classList.remove('bg-surface-container-low', 'text-on-surface', 'border', 'border-outline-variant');
+            pill.classList.add('bg-primary', 'text-on-primary');
+            if (addBtn) {
+              addBtn.querySelector('.btn-label').textContent = `Add ${selectedKg} kg · ₹${Math.round(selectedKg * rate)}`;
+            }
+          });
+        });
+
+        if (addBtn) {
+          addBtn.addEventListener('click', () => {
+            const id = card.dataset.dishId;
+            const name = card.dataset.dishName;
+            const existing = state.bag.find(i => i.id === id);
+            if (existing) {
+              existing.kg += selectedKg;
+            } else {
+              state.bag.push({ id, name, kg: selectedKg, rate });
+            }
+            renderBag();
+          });
+        }
+
+        const fixedBtn = card.querySelector('.add-fixed-btn');
+        if (fixedBtn) {
+          fixedBtn.addEventListener('click', () => {
+            const id = card.dataset.dishId;
+            const name = card.dataset.dishName;
+            const kg = parseFloat(fixedBtn.dataset.fixedKg);
+            const existing = state.bag.find(i => i.id === id);
+            if (existing) {
+              existing.kg += kg;
+            } else {
+              state.bag.push({ id, name, kg, rate });
+            }
+            renderBag();
+          });
+        }
+      });
+
+      document.getElementById('zone-select').addEventListener('change', (e) => {
+        const opt = e.target.selectedOptions[0];
+        state.zoneFee = parseInt(opt.dataset.fee, 10);
+        state.freeKg = parseFloat(opt.dataset.freeKg);
+        state.zoneEta = opt.dataset.eta;
+        state.zoneLabel = opt.dataset.label;
+        document.getElementById('zone-eta').textContent = state.zoneEta;
+        renderBag();
+      });
+
+      document.querySelectorAll('.filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.dataset.filter;
+          document.querySelectorAll('.filter-btn').forEach(b => {
+            b.setAttribute('aria-pressed', 'false');
+            b.classList.remove('bg-primary', 'text-on-primary');
+            b.classList.add('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          });
+          btn.setAttribute('aria-pressed', 'true');
+          btn.classList.remove('bg-surface-container-lowest', 'text-on-surface', 'border', 'border-outline-variant');
+          btn.classList.add('bg-primary', 'text-on-primary');
+
+          document.querySelectorAll('.dish-card').forEach(card => {
+            if (filter === 'all' || card.dataset.category === filter) {
+              card.classList.remove('hidden');
+            } else {
+              card.classList.add('hidden');
+            }
+          });
+        });
+      });
+
+      renderBag();
+    })();
+  </script>
+
+
+</body></html>

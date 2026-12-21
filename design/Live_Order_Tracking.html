@@ -1,0 +1,368 @@
+<!DOCTYPE html><html lang="en"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Live Order Tracking — Khaman &amp; Co. Ahmedabad</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config" data-stitch-original-src="a783b8dad6a8ddb4===../../tailwind.config.js">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#87200A',
+        'on-primary': '#FFFFFF',
+        'primary-container': '#A83820',
+        'on-primary-container': '#FFFFFF',
+        'secondary': '#904D00',
+        'on-secondary': '#FFFFFF',
+        'secondary-container': '#FE932C',
+        'on-secondary-container': '#3C1C00',
+        'tertiary': '#004C6A',
+        'on-tertiary': '#FFFFFF',
+        'tertiary-container': '#00658C',
+        'on-tertiary-container': '#FFFFFF',
+        'success': '#15803D',
+        'on-success': '#FFFFFF',
+        'success-container': '#DCFCE7',
+        'on-success-container': '#14532D',
+        'warning': '#B45309',
+        'on-warning': '#FFFFFF',
+        'warning-container': '#FEF3C7',
+        'on-warning-container': '#78350F',
+        'error': '#BA1A1A',
+        'on-error': '#FFFFFF',
+        'error-container': '#FFDAD6',
+        'on-error-container': '#93000A',
+        'background': '#FFF8F6',
+        'on-background': '#251916',
+        'surface': '#FFF8F6',
+        'surface-dim': '#ECD5D0',
+        'surface-bright': '#FFF8F6',
+        'surface-container-lowest': '#FFFFFF',
+        'surface-container-low': '#FFF0ED',
+        'surface-container': '#FFE9E5',
+        'surface-container-high': '#FAE3DE',
+        'surface-container-highest': '#F4DED9',
+        'on-surface': '#251916',
+        'surface-variant': '#FCDBD4',
+        'on-surface-variant': '#58423D',
+        'outline': '#8B716B',
+        'outline-variant': '#DFC0B9',
+        'inverse-surface': '#3B2D2A',
+        'inverse-on-surface': '#FFEDE9',
+        'inverse-primary': '#FFB4A4',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '8px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '48px',
+        'page-margin': '32px',
+      },
+      fontFamily: {
+        'display': ['"Outfit"', 'sans-serif'],
+        'headline': ['"Outfit"', 'sans-serif'],
+        'title': ['"Inter"', 'sans-serif'],
+        'body': ['"Inter"', 'sans-serif'],
+        'label': ['"Inter"', 'sans-serif'],
+        'mono': ['"IBM Plex Mono"', 'monospace'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '46px', letterSpacing: '-0.5px', fontWeight: '700' }],
+        'display-lg-mobile': ['30px', { lineHeight: '36px', letterSpacing: '-0.25px', fontWeight: '700' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.25px', fontWeight: '600' }],
+        'headline-md': ['22px', { lineHeight: '28px', letterSpacing: '-0.1px', fontWeight: '600' }],
+        'title-lg': ['18px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '600' }],
+        'title-md': ['16px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.1px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', letterSpacing: '0.1px', fontWeight: '600' }],
+        'label-md': ['12px', { lineHeight: '16px', letterSpacing: '0.2px', fontWeight: '600' }],
+        'label-sm': ['12px', { lineHeight: '14px', letterSpacing: '0.3px', fontWeight: '500' }],
+        'mono-md': ['14px', { lineHeight: '20px', letterSpacing: '0px', fontWeight: '500' }],
+        'mono-sm': ['12px', { lineHeight: '16px', letterSpacing: '0px', fontWeight: '500' }],
+      },
+      transitionDuration: {
+        'state-change': '120ms',
+        'surface-enter': '220ms',
+        'surface-exit': '150ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+        'surface-exit': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+        'surface-exit': 'cubic-bezier(0.3, 0, 1, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>.material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; } [hidden] { display: none !important; }</style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased">
+  <div class="min-h-screen flex flex-col">
+
+    <!-- Shared App Shell Header -->
+    <header class="sticky top-0 z-30 bg-surface-container-lowest border-b border-outline-variant">
+      <div class="max-w-[1280px] mx-auto px-gutter-xl h-16 flex items-center justify-between gap-gutter-lg">
+        <div class="flex items-center gap-gutter-lg">
+          <a href="../shop-menu/ShopMenu.html" class="flex items-center gap-gutter-sm">
+            <span class="w-8 h-8 rounded-sm bg-primary text-on-primary flex items-center justify-center font-headline text-title-md" data-design-text-token="title-md">K</span>
+            <div class="flex flex-col">
+              <span class="font-headline text-title-md text-on-surface leading-tight" data-design-text-token="title-md">Khaman &amp; Co.</span>
+              <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Ahmedabad Kitchen</span>
+            </div>
+          </a>
+
+          <nav aria-label="Primary" class="hidden md:flex items-center gap-gutter-xs">
+            <a href="../shop-menu/ShopMenu.html" class="px-gutter-md py-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Shop Menu</a>
+            <a href="../party-prebook/PartyPreBook.html" class="px-gutter-md py-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Party Pre-Book</a>
+            <a href="../checkout-zones/CheckoutZones.html" class="px-gutter-md py-2 rounded-sm text-on-surface-variant hover:bg-surface-container-low font-body text-label-lg transition-colors duration-state-change" data-design-text-token="label-lg">Ahmedabad Zones</a>
+            <a href="OrderTracking.html" aria-current="page" class="px-gutter-md py-2 rounded-sm bg-surface-container text-primary font-body text-label-lg" data-design-text-token="label-lg">Track Order</a>
+          </nav>
+        </div>
+
+        <div class="flex items-center gap-gutter-sm">
+          <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-1.5 rounded-sm bg-surface-container-low text-on-surface border border-outline-variant font-body text-label-md">
+            <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">location_on</span>
+            <span data-design-text-token="label-md">Satellite · ₹45</span>
+          </button>
+
+          <a href="../checkout-zones/CheckoutZones.html" class="inline-flex items-center gap-gutter-sm px-gutter-md py-2 rounded-sm bg-primary text-on-primary font-body text-label-md">
+            <span class="material-symbols-outlined text-body-lg" aria-hidden="true">shopping_bag</span>
+            <span class="font-mono text-mono-sm tabular-nums" data-design-text-token="mono-sm">2.5 kg · ₹745</span>
+          </a>
+        </div>
+      </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="flex-1 max-w-[1280px] w-full mx-auto px-gutter-xl py-gutter-xl flex flex-col gap-gutter-xl">
+
+      <!-- Header & Order Lookup -->
+      <div class="flex flex-wrap items-end justify-between gap-gutter-lg border-b border-outline-variant pb-gutter-lg">
+        <div>
+          <div class="flex items-center gap-gutter-sm mb-2">
+            <span class="px-2.5 py-1 rounded-sm bg-success-container text-on-success-container font-body text-label-sm" data-design-text-token="label-sm">Out for Delivery · 14 mins away</span>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Order #AMD-8492</span>
+          </div>
+          <h1 class="font-headline text-display-lg text-on-surface text-balance" data-design-text-token="display-lg">Live Kitchen-to-Door Tracking</h1>
+        </div>
+
+        <form class="flex items-center gap-gutter-sm">
+          <div class="relative flex items-center">
+            <span class="material-symbols-outlined text-title-md text-on-surface-variant absolute left-3 pointer-events-none" aria-hidden="true">search</span>
+            <input type="text" value="AMD-8492" aria-label="Order ID" class="pl-10 pr-4 py-2 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-mono-md text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary">
+          </div>
+          <button type="button" class="px-gutter-md py-2 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-lg hover:bg-surface-container-low" data-design-text-token="label-lg">
+            Track
+          </button>
+        </form>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-gutter-xl items-start">
+
+        <!-- Left: Timeline & Route Card (8 columns) -->
+        <div class="lg:col-span-8 flex flex-col gap-gutter-lg">
+
+          <!-- Ahmedabad Dispatch Route Card -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md">
+              <div>
+                <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">West Zone Route · Drive-In Road</h2>
+                <p class="font-body text-body-md text-on-surface-variant" data-design-text-token="body-md">Navrangpura Kitchen → Drive-In Cinema → Goyal Intercity, Satellite</p>
+              </div>
+              <div class="flex items-center gap-gutter-sm bg-surface-container-low px-3 py-2 rounded-sm border border-outline-variant">
+                <span class="material-symbols-outlined text-title-md text-primary" aria-hidden="true">thermostat</span>
+                <span class="font-mono text-mono-sm text-on-surface tabular-nums" data-design-text-token="mono-sm">Thermal Box: 64°C</span>
+              </div>
+            </div>
+
+            <!-- Stylized Route Progress Bar -->
+            <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex items-center justify-between gap-gutter-md">
+              <div class="flex flex-col">
+                <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Origin</span>
+                <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Navrangpura</span>
+              </div>
+              <div class="flex-1 flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-success" aria-hidden="true"></span>
+                <div class="flex-1 h-1.5 rounded-full bg-outline-variant overflow-hidden">
+                  <div class="w-3/4 h-full bg-primary rounded-full"></div>
+                </div>
+                <span class="material-symbols-outlined text-title-lg text-primary" aria-hidden="true">two_wheeler</span>
+                <div class="w-1/4 h-1.5 rounded-full bg-outline-variant"></div>
+                <span class="w-3 h-3 rounded-full border-2 border-primary bg-surface-container-lowest" aria-hidden="true"></span>
+              </div>
+              <div class="flex flex-col text-right">
+                <span class="font-body text-label-sm text-on-surface-variant" data-design-text-token="label-sm">Destination</span>
+                <span class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Satellite</span>
+              </div>
+            </div>
+
+            <!-- Rider Contact Row -->
+            <div class="flex flex-wrap items-center justify-between gap-gutter-md pt-gutter-xs">
+              <div class="flex items-center gap-gutter-md">
+                <div class="w-10 h-10 rounded-full bg-surface-container flex items-center justify-center font-headline text-title-md text-primary" data-design-text-token="title-md">RP</div>
+                <div>
+                  <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Rameshbhai Patel · Delivery Partner</p>
+                  <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">GJ-01-XY-4829 · 2.1 km away</p>
+                </div>
+              </div>
+              <button type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-2 rounded-sm bg-surface-container-lowest border border-outline-variant text-on-surface font-body text-label-md hover:bg-surface-container-low" data-design-text-token="label-md">
+                <span class="material-symbols-outlined text-body-lg text-primary" aria-hidden="true">call</span>
+                <span>Call Rider</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- 5-Step Kitchen-to-Door Timeline -->
+          <section class="bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+            <h2 class="font-headline text-headline-md text-on-surface" data-design-text-token="headline-md">Batch &amp; Dispatch Milestones</h2>
+            <ol class="flex flex-col gap-gutter-md">
+              <li class="flex items-start gap-gutter-md">
+                <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-3">
+                  <div>
+                    <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Order Confirmed</p>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Assigned to Batch #14 · West Zone Dispatch</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08:15 AM</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md">
+                <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-3">
+                  <div>
+                    <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Freshly Steamed in Navrangpura</p>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Khaman, Khandvi &amp; Patra tempered fresh</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08:28 AM</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md">
+                <span class="w-6 h-6 rounded-full bg-success text-on-success flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">check</span>
+                </span>
+                <div class="flex-1 flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-3">
+                  <div>
+                    <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Weighed &amp; Thermal-Packed (2.50 kg)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Verified digital scale weight + 3 chutney tubs</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">08:36 AM</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md">
+                <span class="w-6 h-6 rounded-full bg-primary text-on-primary flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-body-md" aria-hidden="true">two_wheeler</span>
+                </span>
+                <div class="flex-1 flex items-center justify-between gap-gutter-sm border-b border-outline-variant pb-3">
+                  <div>
+                    <p class="font-body text-label-lg text-primary" data-design-text-token="label-lg">Out for Delivery (En route to Satellite)</p>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Crossing Drive-In Road · 14 mins remaining</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-primary tabular-nums" data-design-text-token="mono-sm">08:42 AM</span>
+                </div>
+              </li>
+
+              <li class="flex items-start gap-gutter-md">
+                <span class="w-6 h-6 rounded-full border border-outline-variant bg-surface-container-low flex items-center justify-center shrink-0 mt-0.5">
+                  <span class="material-symbols-outlined text-body-md text-on-surface-variant" aria-hidden="true">home</span>
+                </span>
+                <div class="flex-1 flex items-center justify-between gap-gutter-sm">
+                  <div>
+                    <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Delivered at Goyal Intercity</p>
+                    <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">Estimated arrival</p>
+                  </div>
+                  <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">Est. 08:56 AM</span>
+                </div>
+              </li>
+            </ol>
+          </section>
+        </div>
+
+        <!-- Right: Order Receipt & Party Upsell (4 columns) -->
+        <aside class="lg:col-span-4 bg-surface-container-lowest border border-outline-variant rounded-md p-gutter-lg flex flex-col gap-gutter-md">
+          <div class="border-b border-outline-variant pb-gutter-sm flex items-center justify-between">
+            <h2 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Verified Kg Receipt</h2>
+            <span class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">#AMD-8492</span>
+          </div>
+
+          <ul class="flex flex-col divide-y divide-outline-variant">
+            <li class="py-2.5 flex items-center justify-between">
+              <div>
+                <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Vati Dal Khaman</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1.0 kg</p>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹260</span>
+            </li>
+            <li class="py-2.5 flex items-center justify-between">
+              <div>
+                <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Hand-Rolled Khandvi</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">0.5 kg</p>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹160</span>
+            </li>
+            <li class="py-2.5 flex items-center justify-between">
+              <div>
+                <p class="font-body text-label-lg text-on-surface" data-design-text-token="label-lg">Spiced Patra (Alu Vadi)</p>
+                <p class="font-mono text-mono-sm text-on-surface-variant tabular-nums" data-design-text-token="mono-sm">1.0 kg</p>
+              </div>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹280</span>
+            </li>
+          </ul>
+
+          <div class="border-t border-outline-variant pt-gutter-sm flex flex-col gap-1">
+            <div class="flex items-center justify-between font-body text-body-md text-on-surface-variant">
+              <span data-design-text-token="body-md">West Zone (Satellite)</span>
+              <span class="font-mono text-mono-md text-on-surface tabular-nums" data-design-text-token="mono-md">₹45</span>
+            </div>
+            <div class="flex items-center justify-between pt-2 border-t border-outline-variant">
+              <span class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Paid via UPI</span>
+              <span class="font-mono text-title-lg text-primary tabular-nums" data-design-text-token="title-lg">₹745</span>
+            </div>
+          </div>
+
+          <div class="bg-surface-container-low border border-outline-variant rounded p-gutter-md flex flex-col gap-gutter-sm mt-gutter-xs">
+            <h3 class="font-headline text-title-md text-on-surface" data-design-text-token="title-md">Hosting a larger event?</h3>
+            <p class="font-body text-body-sm text-on-surface-variant" data-design-text-token="body-sm">
+              Pre-book 10 kg+ party trays by 8:00 PM today for 10% bulk savings and hot-box delivery anywhere in Ahmedabad.
+            </p>
+            <a href="../party-prebook/PartyPreBook.html" class="w-full py-2 px-gutter-md rounded-sm bg-surface-container-lowest border border-outline-variant text-primary font-body text-label-md hover:bg-surface-container text-center" data-design-text-token="label-md">
+              Schedule Party Pre-Booking
+            </a>
+          </div>
+        </aside>
+
+      </div>
+    </main>
+  </div>
+
+
+</body></html>
