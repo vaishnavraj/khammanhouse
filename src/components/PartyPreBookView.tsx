@@ -11,12 +11,15 @@ import {
 import { DishImage } from './DishImage';
 
 interface PartyPreBookViewProps {
+  userEmail?: string | null;
   onLockPartyOrder: (payload: {
     eventDate: string;
     eventSlot: string;
     guestCount: number;
     zoneId: string;
     organizerName: string;
+    recipientPhone: string;
+    recipientEmail: string;
     items: BagItem[];
     subtotal: number;
     discount: number;
@@ -45,15 +48,23 @@ function formatReadableDate(iso: string): string {
   return parsed.toLocaleDateString('en-IN', { month: 'short', day: 'numeric' });
 }
 
-export function PartyPreBookView({ onLockPartyOrder }: PartyPreBookViewProps) {
+export function PartyPreBookView({ userEmail, onLockPartyOrder }: PartyPreBookViewProps) {
   const minDate = getTomorrowDateISO();
   const [eventDate, setEventDate] = useState(minDate);
   const [eventSlot, setEventSlot] = useState(PARTY_SLOTS[1]);
   const [guestCount, setGuestCount] = useState(80);
   const [selectedZoneId, setSelectedZoneId] = useState('southwest');
   const [organizerName, setOrganizerName] = useState('Aarav Mehta — Pinnacle Corp');
+  const [recipientPhone, setRecipientPhone] = useState('+91 98250 44192');
+  const [recipientEmail, setRecipientEmail] = useState(userEmail || '');
   const [cutoffText, setCutoffText] = useState<string>(() => getCutoffLabel());
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (userEmail) {
+      setRecipientEmail((prev) => (prev.trim() ? prev : userEmail));
+    }
+  }, [userEmail]);
 
   const [bulkKg, setBulkKg] = useState<Record<string, number>>(() => {
     const initial: Record<string, number> = {};
@@ -101,8 +112,13 @@ export function PartyPreBookView({ onLockPartyOrder }: PartyPreBookViewProps) {
       setError('Please select at least 5 kg of farsan trays to lock a party slot.');
       return;
     }
-    if (!organizerName.trim()) {
-      setError('Please enter an organizer or company name.');
+    if (!organizerName.trim() || !recipientPhone.trim()) {
+      setError('Please enter an organizer name and WhatsApp / mobile number.');
+      return;
+    }
+    const cleanEmail = recipientEmail.trim();
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address for event tracking updates.');
       return;
     }
     setError(null);
@@ -112,6 +128,8 @@ export function PartyPreBookView({ onLockPartyOrder }: PartyPreBookViewProps) {
       guestCount: Math.max(20, guestCount),
       zoneId: selectedZone.id,
       organizerName: organizerName.trim(),
+      recipientPhone: recipientPhone.trim(),
+      recipientEmail: cleanEmail,
       items,
       subtotal,
       discount,
@@ -238,6 +256,34 @@ export function PartyPreBookView({ onLockPartyOrder }: PartyPreBookViewProps) {
                     required
                     value={organizerName}
                     onChange={(e) => setOrganizerName(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-xs font-semibold text-on-surface">
+                    WhatsApp / Mobile (For Dispatch Alerts)
+                  </span>
+                  <input
+                    type="tel"
+                    required
+                    maxLength={24}
+                    value={recipientPhone}
+                    onChange={(e) => setRecipientPhone(e.target.value)}
+                    className="w-full px-3 py-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-sm text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                  />
+                </label>
+
+                <label className="flex flex-col gap-1">
+                  <span className="text-xs font-semibold text-on-surface">
+                    Email Address (For Tracking &amp; Receipt)
+                  </span>
+                  <input
+                    type="email"
+                    maxLength={160}
+                    value={recipientEmail}
+                    onChange={(e) => setRecipientEmail(e.target.value)}
+                    placeholder="events@company.com"
                     className="w-full px-3 py-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                   />
                 </label>

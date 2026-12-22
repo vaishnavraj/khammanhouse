@@ -1,11 +1,10 @@
 import 'dotenv/config';
-import express, { Request, Response } from 'express';
+import express, { type Request, type Response } from 'express';
 import crypto from 'crypto';
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { createServer as createViteServer } from 'vite';
-import { calculateAuthoritativeQuote, QuoteItemInput } from './src/shared/pricing.ts';
+import { calculateAuthoritativeQuote, type QuoteItemInput } from './src/shared/pricing.ts';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -21,7 +20,9 @@ try {
   FIREBASE_WEB_API_KEY = '';
 }
 
-async function verifyAdminBearerToken(authHeader: string | undefined): Promise<{ email: string } | null> {
+async function verifyFirebaseUserToken(
+  authHeader: string | undefined
+): Promise<{ email: string; uid: string } | null> {
   if (!authHeader || !authHeader.startsWith('Bearer ') || !FIREBASE_WEB_API_KEY) return null;
   const idToken = authHeader.slice('Bearer '.length).trim();
   if (!idToken || idToken.length > 4096) return null;
@@ -36,25 +37,81 @@ async function verifyAdminBearerToken(authHeader: string | undefined): Promise<{
     );
     if (!resp.ok) return null;
     const data = (await resp.json()) as {
-      users?: { email?: string; emailVerified?: boolean }[];
+      users?: { localId?: string; email?: string; emailVerified?: boolean }[];
     };
     const user = data.users?.[0];
-    if (!user || !user.email || user.emailVerified !== true) return null;
-    if (user.email.toLowerCase() !== ADMIN_EMAIL) return null;
-    return { email: user.email };
+    if (!user || !user.email || !user.localId || user.emailVerified !== true) return null;
+    return { email: user.email, uid: user.localId };
   } catch {
     return null;
   }
+}
+
+async function verifyAdminBearerToken(authHeader: string | undefined): Promise<{ email: string } | null> {
+  const user = await verifyFirebaseUserToken(authHeader);
+  if (!user || user.email.toLowerCase() !== ADMIN_EMAIL) return null;
+  return { email: user.email };
 }
 
 const PORT = Number(process.env.PORT || 3000);
 const RAZORPAY_KEY_ID = (process.env.RAZORPAY_KEY_ID || '').trim();
 const RAZORPAY_KEY_SECRET = (process.env.RAZORPAY_KEY_SECRET || '').trim();
 const RAZORPAY_WEBHOOK_SECRET = (process.env.RAZORPAY_WEBHOOK_SECRET || '').trim();
+const RESEND_API_KEY = (process.env.RESEND_API_KEY || '').trim();
+const EMAIL_FROM = (process.env.EMAIL_FROM || '').trim();
+const WHATSAPP_ACCESS_TOKEN = (process.env.WHATSAPP_ACCESS_TOKEN || '').trim();
+const WHATSAPP_PHONE_NUMBER_ID = (process.env.WHATSAPP_PHONE_NUMBER_ID || '').trim();
 const QUOTE_SIGNING_SECRET =
   (process.env.PAYMENT_SIGNING_SECRET || '').trim() || crypto.randomBytes(32).toString('hex');
 
 const IS_RAZORPAY_LIVE = Boolean(RAZORPAY_KEY_ID && RAZORPAY_KEY_SECRET);
+const IS_EMAIL_LIVE = Boolean(RESEND_API_KEY && EMAIL_FROM);
+const IS_WHATSAPP_LIVE = Boolean(WHATSAPP_ACCESS_TOKEN && WHATSAPP_PHONE_NUMBER_ID);
+
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function normalizeWhatsAppPhone(phone: string): string {
+  const digits = phone.replace(/\D/g, '');
+  if (digits.length === 10) return `91${digits}`;
+  if (digits.startsWith('0') && digits.length === 11) return `91${digits.slice(1)}`;
+  return digits;
+}
+
+function isValidEmailAddress(email: string): boolean {
+  return email.length >= 5 && email.length <= 160 && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+}
+
+function safeTrackingUrl(raw: unknown): string {
+  const fallbackBase = (process.env.APP_URL || '').trim();
+  if (typeof raw === 'string' && raw.trim()) {
+    try {
+      const parsed = new URL(raw.trim());
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return parsed.toString();
+      }
+    } catch {
+      // fall back below
+    }
+  }
+  if (fallbackBase) {
+    try {
+      const parsed = new URL(fallbackBase);
+      if (parsed.protocol === 'https:' || parsed.protocol === 'http:') {
+        return `${parsed.origin}/#track`;
+      }
+    } catch {
+      // ignore invalid APP_URL
+    }
+  }
+  return '';
+}
 
 function signHmac(payload: string, secret: string): string {
   return crypto.createHmac('sha256', secret).update(payload).digest('hex');
@@ -363,6 +420,259 @@ async function startServer() {
     res.json({ ok: true, refundId, mode: 'sandbox_hmac' });
   });
 
+  // Notification channel availability (never exposes tokens/keys)
+  app.get('/api/notifications/config', (_req: Request, res: Response) => {
+    res.json({
+      emailEnabled: IS_EMAIL_LIVE,
+      whatsappEnabled: IS_WHATSAPP_LIVE,
+    });
+  });
+
+  // Send order tracking details to WhatsApp and Email (authenticated users only)
+  app.post('/api/notifications/order-update', async (req: Request, res: Response) => {
+    const verifiedUser = await verifyFirebaseUserToken(req.headers.authorization);
+    if (!verifiedUser) {
+      res.status(401).json({ ok: false, error: 'Sign in with Google to send tracking updates.' });
+      return;
+    }
+
+    const body = req.body as {
+      orderNumber?: unknown;
+      statusText?: unknown;
+      recipientName?: unknown;
+      recipientPhone?: unknown;
+      recipientEmail?: unknown;
+      zoneName?: unknown;
+      address?: unknown;
+      total?: unknown;
+      paymentMethod?: unknown;
+      paymentStatus?: unknown;
+      paymentId?: unknown;
+      items?: unknown;
+      trackingUrl?: unknown;
+      channels?: unknown;
+    };
+
+    const orderNumber = typeof body.orderNumber === 'string' ? body.orderNumber.trim().slice(0, 32) : '';
+    const statusText = typeof body.statusText === 'string' ? body.statusText.trim().slice(0, 120) : 'Order Updated';
+    const recipientName = typeof body.recipientName === 'string' ? body.recipientName.trim().slice(0, 100) : 'Customer';
+    const rawPhone = typeof body.recipientPhone === 'string' ? body.recipientPhone.trim().slice(0, 24) : '';
+    const waPhone = normalizeWhatsAppPhone(rawPhone);
+    const recipientEmail =
+      typeof body.recipientEmail === 'string' ? body.recipientEmail.trim().slice(0, 160) : '';
+    const zoneName = typeof body.zoneName === 'string' ? body.zoneName.trim().slice(0, 80) : 'Ahmedabad';
+    const address = typeof body.address === 'string' ? body.address.trim().slice(0, 300) : '';
+    const total = typeof body.total === 'number' && Number.isFinite(body.total) ? Math.round(body.total) : 0;
+    const paymentMethod =
+      typeof body.paymentMethod === 'string' ? body.paymentMethod.trim().slice(0, 60) : 'UPI / Card';
+    const paymentStatus =
+      typeof body.paymentStatus === 'string' ? body.paymentStatus.trim().slice(0, 40) : 'confirmed';
+    const paymentId = typeof body.paymentId === 'string' ? body.paymentId.trim().slice(0, 64) : '';
+    const trackingUrl = safeTrackingUrl(body.trackingUrl);
+
+    if (!orderNumber) {
+      res.status(400).json({ ok: false, error: 'Order number is required.' });
+      return;
+    }
+
+    const rawItems = Array.isArray(body.items) ? body.items.slice(0, 20) : [];
+    const safeItems = rawItems
+      .filter((item): item is { name: string; kg: number; rate: number } => {
+        if (!item || typeof item !== 'object') return false;
+        const rec = item as Record<string, unknown>;
+        return typeof rec.name === 'string' && typeof rec.kg === 'number' && typeof rec.rate === 'number';
+      })
+      .map((item) => ({
+        name: item.name.slice(0, 100),
+        kg: Math.round(item.kg * 10) / 10,
+        lineTotal: Math.round(item.kg * item.rate),
+      }));
+
+    const requestedChannels = Array.isArray(body.channels)
+      ? body.channels.filter((c): c is string => typeof c === 'string')
+      : ['whatsapp', 'email'];
+    const wantWhatsApp = requestedChannels.includes('whatsapp');
+    const wantEmail = requestedChannels.includes('email');
+
+    const itemsText =
+      safeItems.length > 0
+        ? safeItems.map((i) => `• ${i.name} (${i.kg.toFixed(1)} kg) — ₹${i.lineTotal}`).join('\n')
+        : '• Fresh Gujarati Farsan';
+
+    const messageLines = [
+      `Khaman & Co. Ahmedabad — Order #${orderNumber}`,
+      `Hi ${recipientName},`,
+      `Status: ${statusText}`,
+      `Zone: ${zoneName}`,
+      '',
+      'Items:',
+      itemsText,
+      '',
+      `Total: ₹${total.toLocaleString('en-IN')} (${paymentMethod} · ${paymentStatus.replace(/_/g, ' ')})`,
+      paymentId ? `Receipt Ref: ${paymentId}` : '',
+      address ? `Delivery: ${address}` : '',
+      trackingUrl ? `\nTrack live: ${trackingUrl}` : '',
+    ].filter(Boolean);
+    const plainMessage = messageLines.join('\n');
+
+    const whatsappShareUrl =
+      waPhone.length >= 10
+        ? `https://wa.me/${waPhone}?text=${encodeURIComponent(plainMessage)}`
+        : `https://wa.me/?text=${encodeURIComponent(plainMessage)}`;
+
+    const emailSubject = `Khaman & Co. Order #${orderNumber} — ${statusText}`;
+    const mailtoUrl = `mailto:${encodeURIComponent(isValidEmailAddress(recipientEmail) ? recipientEmail : '')}?subject=${encodeURIComponent(emailSubject)}&body=${encodeURIComponent(plainMessage)}`;
+
+    let whatsappResult: { status: 'sent' | 'link_ready' | 'skipped' | 'error'; detail: string; shareUrl?: string } = {
+      status: 'skipped',
+      detail: 'Not requested',
+    };
+
+    if (wantWhatsApp) {
+      if (IS_WHATSAPP_LIVE && waPhone.length >= 10) {
+        try {
+          const waResp = await fetch(
+            `https://graph.facebook.com/v20.0/${encodeURIComponent(WHATSAPP_PHONE_NUMBER_ID)}/messages`,
+            {
+              method: 'POST',
+              headers: {
+                Authorization: `Bearer ${WHATSAPP_ACCESS_TOKEN}`,
+                'Content-Type': 'application/json',
+              },
+              body: JSON.stringify({
+                messaging_product: 'whatsapp',
+                to: waPhone,
+                type: 'text',
+                text: { preview_url: true, body: plainMessage.slice(0, 4000) },
+              }),
+            }
+          );
+          if (waResp.ok) {
+            whatsappResult = {
+              status: 'sent',
+              detail: `Sent to WhatsApp (+${waPhone})`,
+              shareUrl: whatsappShareUrl,
+            };
+          } else {
+            whatsappResult = {
+              status: 'link_ready',
+              detail: 'Auto-send unavailable; tap to share on WhatsApp.',
+              shareUrl: whatsappShareUrl,
+            };
+          }
+        } catch {
+          whatsappResult = {
+            status: 'link_ready',
+            detail: 'Auto-send unavailable; tap to share on WhatsApp.',
+            shareUrl: whatsappShareUrl,
+          };
+        }
+      } else {
+        whatsappResult = {
+          status: 'link_ready',
+          detail: 'WhatsApp message ready to send',
+          shareUrl: whatsappShareUrl,
+        };
+      }
+    }
+
+    let emailResult: { status: 'sent' | 'draft_ready' | 'skipped' | 'error'; detail: string; mailtoUrl?: string } = {
+      status: 'skipped',
+      detail: 'Not requested',
+    };
+
+    if (wantEmail) {
+      if (!isValidEmailAddress(recipientEmail)) {
+        emailResult = {
+          status: 'skipped',
+          detail: 'No valid email address provided',
+          mailtoUrl,
+        };
+      } else if (IS_EMAIL_LIVE) {
+        const itemsHtml = safeItems
+          .map(
+            (i) =>
+              `<tr><td style="padding:8px 0;border-bottom:1px solid #DFC0B9;color:#251916;">${escapeHtml(i.name)} (${i.kg.toFixed(1)} kg)</td><td style="padding:8px 0;border-bottom:1px solid #DFC0B9;text-align:right;font-family:monospace;color:#251916;">₹${i.lineTotal}</td></tr>`
+          )
+          .join('');
+
+        const htmlBody = `
+          <div style="font-family:system-ui,-apple-system,sans-serif;max-width:560px;margin:0 auto;background:#FFF8F6;padding:24px;border:1px solid #DFC0B9;border-radius:8px;">
+            <h1 style="margin:0 0 6px;color:#87200A;font-size:20px;">Khaman &amp; Co. Ahmedabad</h1>
+            <p style="margin:0 0 18px;color:#58423D;font-size:14px;">Order <strong>#${escapeHtml(orderNumber)}</strong> · ${escapeHtml(statusText)}</p>
+            <p style="margin:0 0 12px;color:#251916;font-size:14px;">Hi ${escapeHtml(recipientName)}, here are your latest order tracking details for <strong>${escapeHtml(zoneName)}</strong>.</p>
+            <table style="width:100%;border-collapse:collapse;margin:16px 0;font-size:14px;">
+              ${itemsHtml}
+              <tr>
+                <td style="padding:12px 0 0;font-weight:600;color:#251916;">Total (${escapeHtml(paymentMethod)})</td>
+                <td style="padding:12px 0 0;text-align:right;font-weight:700;color:#87200A;font-family:monospace;">₹${total.toLocaleString('en-IN')}</td>
+              </tr>
+            </table>
+            ${paymentId ? `<p style="margin:4px 0 12px;font-size:12px;color:#58423D;">Receipt Reference: ${escapeHtml(paymentId)} · Status: ${escapeHtml(paymentStatus.replace(/_/g, ' '))}</p>` : ''}
+            ${address ? `<p style="margin:4px 0 16px;font-size:13px;color:#58423D;">Delivery Address: ${escapeHtml(address)}</p>` : ''}
+            ${
+              trackingUrl
+                ? `<a href="${escapeHtml(trackingUrl)}" style="display:inline-block;padding:10px 18px;background:#87200A;color:#FFFFFF;text-decoration:none;border-radius:4px;font-weight:600;font-size:14px;">Track Order Live</a>`
+                : ''
+            }
+          </div>
+        `;
+
+        try {
+          const emailResp = await fetch('https://api.resend.com/emails', {
+            method: 'POST',
+            headers: {
+              Authorization: `Bearer ${RESEND_API_KEY}`,
+              'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+              from: EMAIL_FROM,
+              to: [recipientEmail],
+              subject: emailSubject,
+              html: htmlBody,
+              text: plainMessage,
+            }),
+          });
+
+          if (emailResp.ok) {
+            emailResult = {
+              status: 'sent',
+              detail: `Sent to ${recipientEmail}`,
+              mailtoUrl,
+            };
+          } else {
+            emailResult = {
+              status: 'draft_ready',
+              detail: 'Auto-email unavailable; open email draft to send.',
+              mailtoUrl,
+            };
+          }
+        } catch {
+          emailResult = {
+            status: 'draft_ready',
+            detail: 'Auto-email unavailable; open email draft to send.',
+            mailtoUrl,
+          };
+        }
+      } else {
+        emailResult = {
+          status: 'draft_ready',
+          detail: 'Email draft ready (add RESEND_API_KEY & EMAIL_FROM for auto-send)',
+          mailtoUrl,
+        };
+      }
+    }
+
+    res.json({
+      ok: true,
+      orderNumber,
+      whatsapp: whatsappResult,
+      email: emailResult,
+      whatsappShareUrl,
+      mailtoUrl,
+    });
+  });
+
   if (process.env.NODE_ENV === 'production') {
     const distDir = path.resolve(__dirname, 'dist');
     app.use(express.static(distDir));
@@ -370,6 +680,7 @@ async function startServer() {
       res.sendFile(path.join(distDir, 'index.html'));
     });
   } else {
+    const { createServer: createViteServer } = await import('vite');
     const vite = await createViteServer({
       server: { middlewareMode: true },
       appType: 'spa',

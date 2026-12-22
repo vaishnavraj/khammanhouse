@@ -9,8 +9,19 @@ import {
   Flame,
   Scale,
   ArrowRight,
+  Mail,
+  MessageCircle,
+  Loader2,
+  ExternalLink,
 } from 'lucide-react';
 import { OrderStep, TrackedOrder, ViewRoute, formatINR } from '../data/storeData';
+
+export interface TrackingNotificationResult {
+  whatsapp?: { status: 'sent' | 'link_ready' | 'skipped' | 'error'; detail: string; shareUrl?: string };
+  email?: { status: 'sent' | 'draft_ready' | 'skipped' | 'error'; detail: string; mailtoUrl?: string };
+  whatsappShareUrl?: string;
+  mailtoUrl?: string;
+}
 
 interface OrderTrackingViewProps {
   orders: TrackedOrder[];
@@ -20,6 +31,10 @@ interface OrderTrackingViewProps {
   onAdvanceOrderStep: (id: string) => void;
   onCancelOrder: (id: string) => void;
   onCallRider: (riderName: string, phone: string) => void;
+  onSendTrackingNotification?: (
+    order: TrackedOrder,
+    channels: ('whatsapp' | 'email')[]
+  ) => Promise<TrackingNotificationResult | null>;
   onNavigate: (view: ViewRoute) => void;
 }
 
@@ -46,12 +61,39 @@ export function OrderTrackingView({
   onAdvanceOrderStep,
   onCancelOrder,
   onCallRider,
+  onSendTrackingNotification,
   onNavigate,
 }: OrderTrackingViewProps) {
   const [searchInput, setSearchInput] = useState(activeOrderId);
   const [lookupError, setLookupError] = useState<string | null>(null);
+  const [sendingChannel, setSendingChannel] = useState<'whatsapp' | 'email' | null>(null);
+  const [notifResultByOrder, setNotifResultByOrder] = useState<
+    Record<string, TrackingNotificationResult>
+  >({});
 
   const order = orders.find((o) => o.id.toUpperCase() === activeOrderId.toUpperCase()) ?? orders[0];
+  const lastNotif = notifResultByOrder[order.id];
+
+  const handleSendAlert = async (channel: 'whatsapp' | 'email') => {
+    if (!onSendTrackingNotification || sendingChannel) return;
+    setSendingChannel(channel);
+    try {
+      const result = await onSendTrackingNotification(order, [channel]);
+      if (result) {
+        setNotifResultByOrder((prev) => ({
+          ...prev,
+          [order.id]: {
+            ...prev[order.id],
+            ...(channel === 'whatsapp'
+              ? { whatsapp: result.whatsapp, whatsappShareUrl: result.whatsappShareUrl }
+              : { email: result.email, mailtoUrl: result.mailtoUrl }),
+          },
+        }));
+      }
+    } finally {
+      setSendingChannel(null);
+    }
+  };
 
   const handleLookup = (e: FormEvent) => {
     e.preventDefault();
@@ -402,6 +444,113 @@ export function OrderTrackingView({
               </p>
             )}
           </div>
+
+          {onSendTrackingNotification && (
+            <div className="border-t border-outline-variant pt-4 flex flex-col gap-2.5">
+              <div className="flex items-center justify-between gap-2">
+                <h3 className="font-headline text-sm font-semibold text-on-surface">
+                  Order Tracking Updates
+                </h3>
+              </div>
+              <div className="text-xs text-on-surface-variant flex flex-col gap-0.5">
+                {order.recipientPhone && (
+                  <span className="font-mono tabular-nums truncate">
+                    WhatsApp: {order.recipientPhone}
+                  </span>
+                )}
+                {order.recipientEmail ? (
+                  <span className="truncate">Email: {order.recipientEmail}</span>
+                ) : (
+                  <span className="text-on-surface-variant/80">
+                    No email saved on this order
+                  </span>
+                )}
+              </div>
+
+              <div className="grid grid-cols-2 gap-2 pt-0.5">
+                <button
+                  type="button"
+                  disabled={sendingChannel !== null}
+                  onClick={() => {
+                    void handleSendAlert('whatsapp');
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface text-xs font-semibold hover:bg-surface-container disabled:opacity-60 cursor-pointer"
+                >
+                  {sendingChannel === 'whatsapp' ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <MessageCircle className="w-3.5 h-3.5 text-success" aria-hidden="true" />
+                  )}
+                  <span>WhatsApp</span>
+                </button>
+
+                <button
+                  type="button"
+                  disabled={sendingChannel !== null}
+                  onClick={() => {
+                    void handleSendAlert('email');
+                  }}
+                  className="inline-flex items-center justify-center gap-1.5 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant text-on-surface text-xs font-semibold hover:bg-surface-container disabled:opacity-60 cursor-pointer"
+                >
+                  {sendingChannel === 'email' ? (
+                    <Loader2 className="w-3.5 h-3.5 animate-spin" aria-hidden="true" />
+                  ) : (
+                    <Mail className="w-3.5 h-3.5 text-primary" aria-hidden="true" />
+                  )}
+                  <span>Email</span>
+                </button>
+              </div>
+
+              {lastNotif?.whatsapp && (
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-surface-container-low px-2.5 py-2 rounded-sm border border-outline-variant">
+                  <span
+                    className={
+                      lastNotif.whatsapp.status === 'sent' ? 'text-success font-medium' : 'text-on-surface-variant'
+                    }
+                  >
+                    {lastNotif.whatsapp.detail}
+                  </span>
+                  {(lastNotif.whatsapp.shareUrl || lastNotif.whatsappShareUrl) && (
+                    <a
+                      href={lastNotif.whatsapp.shareUrl || lastNotif.whatsappShareUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-primary font-semibold hover:underline shrink-0"
+                    >
+                      <span>Open</span>
+                      <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                    </a>
+                  )}
+                </div>
+              )}
+
+              {lastNotif?.email && (
+                <div className="flex flex-wrap items-center justify-between gap-2 text-xs bg-surface-container-low px-2.5 py-2 rounded-sm border border-outline-variant">
+                  <span
+                    className={
+                      lastNotif.email.status === 'sent' ? 'text-success font-medium' : 'text-on-surface-variant'
+                    }
+                  >
+                    {lastNotif.email.status === 'draft_ready'
+                      ? 'Email draft ready to send'
+                      : lastNotif.email.detail}
+                  </span>
+                  {(lastNotif.email.mailtoUrl || lastNotif.mailtoUrl) &&
+                    lastNotif.email.status !== 'sent' && (
+                      <a
+                        href={lastNotif.email.mailtoUrl || lastNotif.mailtoUrl}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-primary font-semibold hover:underline shrink-0"
+                      >
+                        <span>Open</span>
+                        <ExternalLink className="w-3 h-3" aria-hidden="true" />
+                      </a>
+                    )}
+                </div>
+              )}
+            </div>
+          )}
 
           <div className="bg-surface-container-low border border-outline-variant rounded p-4 flex flex-col gap-2.5 mt-1">
             <h3 className="font-headline text-base font-semibold text-on-surface">

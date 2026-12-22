@@ -1,4 +1,4 @@
-import { useState, FormEvent } from 'react';
+import { useState, useEffect, FormEvent } from 'react';
 import { ArrowLeft, Check } from 'lucide-react';
 import {
   AHMEDABAD_ZONES,
@@ -11,10 +11,12 @@ import {
 interface CheckoutZonesViewProps {
   bag: BagItem[];
   selectedZone: AhmedabadZone;
+  userEmail?: string | null;
   onSelectZone: (zoneId: string) => void;
   onPlaceOrder: (payload: {
     recipientName: string;
     recipientPhone: string;
+    recipientEmail: string;
     address: string;
     paymentMethod: 'UPI / Card' | 'Cash on Delivery';
   }) => void;
@@ -24,12 +26,14 @@ interface CheckoutZonesViewProps {
 export function CheckoutZonesView({
   bag,
   selectedZone,
+  userEmail,
   onSelectZone,
   onPlaceOrder,
   onNavigate,
 }: CheckoutZonesViewProps) {
   const [recipientName, setRecipientName] = useState('Neha Desai');
   const [recipientPhone, setRecipientPhone] = useState('+91 98250 44192');
+  const [recipientEmail, setRecipientEmail] = useState(userEmail || '');
   const [address, setAddress] = useState(
     'B-402, Goyal Intercity, Near Drive-In Cinema, Satellite, Ahmedabad 380054'
   );
@@ -37,6 +41,12 @@ export function CheckoutZonesView({
     'UPI / Card'
   );
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    if (userEmail) {
+      setRecipientEmail((prev) => (prev.trim() ? prev : userEmail));
+    }
+  }, [userEmail]);
 
   const totalKg = bag.reduce((sum, item) => sum + item.kg, 0);
   const subtotal = bag.reduce((sum, item) => sum + Math.round(item.kg * item.rate), 0);
@@ -49,14 +59,20 @@ export function CheckoutZonesView({
       setError('Add at least one farsan item from the Shop Menu before checking out.');
       return;
     }
+    const cleanEmail = recipientEmail.trim();
     if (!recipientName.trim() || !recipientPhone.trim() || !address.trim()) {
       setError('Please complete your name, phone number, and Ahmedabad delivery address.');
+      return;
+    }
+    if (cleanEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleanEmail)) {
+      setError('Please enter a valid email address for order tracking updates.');
       return;
     }
     setError(null);
     onPlaceOrder({
       recipientName: recipientName.trim(),
       recipientPhone: recipientPhone.trim(),
+      recipientEmail: cleanEmail,
       address: address.trim(),
       paymentMethod,
     });
@@ -150,6 +166,20 @@ export function CheckoutZonesView({
                   value={recipientPhone}
                   onChange={(e) => setRecipientPhone(e.target.value)}
                   className="w-full px-3 py-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant font-mono text-sm text-on-surface tabular-nums focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
+                />
+              </label>
+
+              <label className="md:col-span-2 flex flex-col gap-1">
+                <span className="text-xs font-semibold text-on-surface">
+                  Email Address (For Tracking &amp; Receipt)
+                </span>
+                <input
+                  type="email"
+                  maxLength={160}
+                  value={recipientEmail}
+                  onChange={(e) => setRecipientEmail(e.target.value)}
+                  placeholder="name@example.com"
+                  className="w-full px-3 py-2.5 rounded-sm bg-surface-container-lowest border border-outline-variant text-sm text-on-surface focus:outline-none focus:border-primary focus:ring-1 focus:ring-primary"
                 />
               </label>
 

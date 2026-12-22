@@ -70,6 +70,7 @@ export interface TrackedOrder {
   riderPhone: string;
   recipientName: string;
   recipientPhone: string;
+  recipientEmail?: string;
   address: string;
   items: BagItem[];
   subtotal: number;

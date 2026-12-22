@@ -103,6 +103,11 @@
           "minLength": 6,
           "maxLength": 24
         },
+        "recipientEmail": {
+          "type": "string",
+          "maxLength": 160,
+          "description": "Customer email for automated order tracking and receipt notifications."
+        },
         "address": {
           "type": "string",
           "minLength": 4,

@@ -60,7 +60,7 @@ service cloud.firestore {
           'orderNumber', 'ownerId', 'type', 'zoneId', 'zoneName', 'destinationShort',
           'routeTitle', 'routeSummary', 'status', 'statusText', 'currentStepIndex',
           'thermalTemp', 'riderName', 'riderInitials', 'riderVehicle', 'riderDistance',
-          'riderPhone', 'recipientName', 'recipientPhone', 'address', 'totalKg',
+          'riderPhone', 'recipientName', 'recipientPhone', 'recipientEmail', 'address', 'totalKg',
           'itemCount', 'subtotal', 'discount', 'deliveryFee', 'total', 'depositPaid',
           'paymentMethod', 'paymentStatus', 'paymentId', 'eventDate', 'eventSlot',
           'guestCount', 'createdAt', 'updatedAt'
@@ -84,6 +84,7 @@ service cloud.firestore {
         && data.riderPhone is string && data.riderPhone.size() >= 6 && data.riderPhone.size() <= 24
         && data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 100
         && data.recipientPhone is string && data.recipientPhone.size() >= 6 && data.recipientPhone.size() <= 24
+        && isOptionalString(data, 'recipientEmail', 160)
         && data.address is string && data.address.size() >= 4 && data.address.size() <= 300
         && data.totalKg is number && data.totalKg > 0 && data.totalKg <= 500
         && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 50

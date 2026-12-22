@@ -62,6 +62,7 @@ export interface StoredOrderDoc {
   riderPhone: string;
   recipientName: string;
   recipientPhone: string;
+  recipientEmail?: string;
   address: string;
   totalKg: number;
   itemCount: number;
@@ -235,6 +236,7 @@ export function mapStoredOrderToTracked(
     riderPhone: docData.riderPhone,
     recipientName: docData.recipientName,
     recipientPhone: docData.recipientPhone,
+    recipientEmail: docData.recipientEmail,
     address: docData.address,
     items,
     subtotal: docData.subtotal,
@@ -261,6 +263,7 @@ export interface PersistOrderInput {
   zone: AhmedabadZone;
   recipientName: string;
   recipientPhone: string;
+  recipientEmail?: string;
   address: string;
   items: BagItem[];
   subtotal: number;
@@ -339,6 +342,9 @@ export async function createOrderWithPaymentBatch(input: PersistOrderInput): Pro
     updatedAt: serverTimestamp(),
   };
 
+  if (input.recipientEmail && input.recipientEmail.trim()) {
+    orderDocPayload.recipientEmail = input.recipientEmail.trim().slice(0, 160);
+  }
   if (typeof input.depositPaid === 'number') {
     orderDocPayload.depositPaid = input.depositPaid;
   }

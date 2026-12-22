@@ -28,6 +28,7 @@ import {
   markCodCollectedInDb,
   markPaymentRefundedInDb,
   PaymentRecord,
+  STAGE_METADATA,
   StoredOrderDoc,
 } from './lib/ordersService';
 import { Header } from './components/Header';
@@ -36,7 +37,7 @@ import { Toast } from './components/Toast';
 import { ShopMenuView } from './components/ShopMenuView';
 import { CheckoutZonesView } from './components/CheckoutZonesView';
 import { PartyPreBookView } from './components/PartyPreBookView';
-import { OrderTrackingView } from './components/OrderTrackingView';
+import { OrderTrackingView, TrackingNotificationResult } from './components/OrderTrackingView';
 import { PaymentsLedgerView } from './components/PaymentsLedgerView';
 import { PaymentGatewayModal, VerifiedPaymentResult } from './components/PaymentGatewayModal';
 
@@ -75,6 +76,7 @@ interface PendingPaymentIntent {
   items: BagItem[];
   recipientName: string;
   recipientPhone: string;
+  recipientEmail?: string;
   address: string;
   eventDate?: string;
   eventSlot?: string;
@@ -256,6 +258,99 @@ export default function App() {
     }
   }, [showToast]);
 
+  const sendOrderTrackingNotification = useCallback(
+    async (
+      orderLike: {
+        orderNumber: string;
+        statusText: string;
+        recipientName: string;
+        recipientPhone: string;
+        recipientEmail?: string;
+        zoneName: string;
+        address: string;
+        total: number;
+        paymentMethod: string;
+        paymentStatus?: string;
+        paymentId?: string;
+        items: BagItem[];
+      },
+      channels: ('whatsapp' | 'email')[] = ['whatsapp', 'email'],
+      silent = false
+    ): Promise<TrackingNotificationResult | null> => {
+      const currentUser = auth.currentUser;
+      if (!currentUser || !currentUser.emailVerified) {
+        if (!silent) {
+          showToast('Sign in with Google to send WhatsApp or email tracking updates.');
+        }
+        return null;
+      }
+
+      try {
+        const idToken = await currentUser.getIdToken();
+        const res = await fetch('/api/notifications/order-update', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            Authorization: `Bearer ${idToken}`,
+          },
+          body: JSON.stringify({
+            orderNumber: orderLike.orderNumber,
+            statusText: orderLike.statusText,
+            recipientName: orderLike.recipientName,
+            recipientPhone: orderLike.recipientPhone,
+            recipientEmail: orderLike.recipientEmail || '',
+            zoneName: orderLike.zoneName,
+            address: orderLike.address,
+            total: orderLike.total,
+            paymentMethod: orderLike.paymentMethod,
+            paymentStatus: orderLike.paymentStatus || 'confirmed',
+            paymentId: orderLike.paymentId || '',
+            items: orderLike.items,
+            trackingUrl: `${window.location.origin}/#track`,
+            channels,
+          }),
+        });
+        const data = (await res.json()) as TrackingNotificationResult & {
+          ok?: boolean;
+          error?: string;
+        };
+        if (!res.ok || !data.ok) {
+          if (!silent) {
+            showToast(data.error || 'Unable to prepare tracking notification.');
+          }
+          return null;
+        }
+        if (!silent) {
+          const notes: string[] = [];
+          if (channels.includes('whatsapp') && data.whatsapp) {
+            notes.push(
+              data.whatsapp.status === 'sent' ? 'WhatsApp sent' : 'WhatsApp link ready'
+            );
+          }
+          if (channels.includes('email') && data.email) {
+            notes.push(
+              data.email.status === 'sent'
+                ? 'Email sent'
+                : data.email.status === 'draft_ready'
+                ? 'Email draft ready'
+                : data.email.detail
+            );
+          }
+          if (notes.length > 0) {
+            showToast(`#${orderLike.orderNumber}: ${notes.join(' · ')}`);
+          }
+        }
+        return data;
+      } catch {
+        if (!silent) {
+          showToast('Unable to reach notification service.');
+        }
+        return null;
+      }
+    },
+    [showToast]
+  );
+
   const selectedZone =
     AHMEDABAD_ZONES.find((z) => z.id === selectedZoneId) ?? AHMEDABAD_ZONES[0];
 
@@ -308,25 +403,29 @@ export default function App() {
   const handlePlaceOrder = async (payload: {
     recipientName: string;
     recipientPhone: string;
+    recipientEmail: string;
     address: string;
     paymentMethod: 'UPI / Card' | 'Cash on Delivery';
   }) => {
     const signedInUser = await ensureSignedIn();
     if (!signedInUser) return;
+    const effectiveEmail = payload.recipientEmail || signedInUser.email || '';
 
     if (payload.paymentMethod === 'Cash on Delivery') {
       const orderNum = `AMD-${Math.floor(1000 + Math.random() * 9000)}`;
       const receiptRef = `COD-${Math.random().toString(36).slice(2, 8).toUpperCase()}`;
-      const { orderId } = await createOrderWithPaymentBatch({
+      const orderItems = bag.map((item) => ({ ...item }));
+      const { orderId, paymentId } = await createOrderWithPaymentBatch({
         ownerId: signedInUser.uid,
-        customerEmail: signedInUser.email,
+        customerEmail: effectiveEmail || signedInUser.email,
         orderNumber: orderNum,
         type: 'instant',
         zone: selectedZone,
         recipientName: payload.recipientName,
         recipientPhone: payload.recipientPhone,
+        recipientEmail: effectiveEmail,
         address: payload.address,
-        items: bag.map((item) => ({ ...item })),
+        items: orderItems,
         subtotal,
         discount: 0,
         deliveryFee,
@@ -343,11 +442,29 @@ export default function App() {
           label: 'Cash on Delivery',
         },
       });
-      setItemsByOrderId((prev) => ({ ...prev, [orderId]: bag.map((i) => ({ ...i })) }));
+      setItemsByOrderId((prev) => ({ ...prev, [orderId]: orderItems }));
       setActiveOrderId(orderNum);
       setBag([]);
       navigate('track');
       showToast(`Order #${orderNum} saved in Firestore (COD pending).`);
+      void sendOrderTrackingNotification(
+        {
+          orderNumber: orderNum,
+          statusText: `Order Confirmed · Est. ${selectedZone.eta}`,
+          recipientName: payload.recipientName,
+          recipientPhone: payload.recipientPhone,
+          recipientEmail: effectiveEmail,
+          zoneName: `${selectedZone.region} Zone (${selectedZone.shortLabel})`,
+          address: payload.address,
+          total: grandTotal,
+          paymentMethod: 'Cash on Delivery',
+          paymentStatus: 'pending_cod',
+          paymentId,
+          items: orderItems,
+        },
+        ['whatsapp', 'email'],
+        true
+      );
       return;
     }
 
@@ -357,6 +474,7 @@ export default function App() {
       items: bag.map((item) => ({ ...item })),
       recipientName: payload.recipientName,
       recipientPhone: payload.recipientPhone,
+      recipientEmail: effectiveEmail,
       address: payload.address,
     });
   };
@@ -367,6 +485,8 @@ export default function App() {
     guestCount: number;
     zoneId: string;
     organizerName: string;
+    recipientPhone: string;
+    recipientEmail: string;
     items: BagItem[];
     subtotal: number;
     discount: number;
@@ -383,7 +503,8 @@ export default function App() {
       zoneId: zone.id,
       items: payload.items.map((item) => ({ ...item })),
       recipientName: payload.organizerName,
-      recipientPhone: '+91 98250 44192',
+      recipientPhone: payload.recipientPhone,
+      recipientEmail: payload.recipientEmail || signedInUser.email || '',
       address: `${payload.organizerName}, ${zone.areas}, Ahmedabad`,
       eventDate: payload.eventDate,
       eventSlot: payload.eventSlot,
@@ -401,15 +522,17 @@ export default function App() {
       kg: i.kg,
       rate: i.rate,
     }));
+    const effectiveEmail = paymentIntent.recipientEmail || auth.currentUser.email || '';
 
-    const { orderId } = await createOrderWithPaymentBatch({
+    const { orderId, paymentId } = await createOrderWithPaymentBatch({
       ownerId: auth.currentUser.uid,
-      customerEmail: auth.currentUser.email,
+      customerEmail: effectiveEmail || auth.currentUser.email,
       orderNumber: result.orderRef,
       type: paymentIntent.orderType,
       zone,
       recipientName: paymentIntent.recipientName,
       recipientPhone: paymentIntent.recipientPhone,
+      recipientEmail: effectiveEmail,
       address: paymentIntent.address,
       items,
       subtotal: result.serverQuote.subtotal,
@@ -437,10 +560,35 @@ export default function App() {
     if (paymentIntent.orderType === 'instant') {
       setBag([]);
     }
+    const intentSnapshot = paymentIntent;
     setPaymentIntent(null);
     setActiveOrderId(result.orderRef);
     navigate('track');
     showToast(`Verified payment ${result.receiptRef} saved for #${result.orderRef}.`);
+    void sendOrderTrackingNotification(
+      {
+        orderNumber: result.orderRef,
+        statusText:
+          intentSnapshot.orderType === 'party'
+            ? `Party Slot Locked · ${intentSnapshot.eventDate || ''}`.trim()
+            : `Order Confirmed · Est. ${zone.eta}`,
+        recipientName: intentSnapshot.recipientName,
+        recipientPhone: intentSnapshot.recipientPhone,
+        recipientEmail: effectiveEmail,
+        zoneName:
+          intentSnapshot.orderType === 'party'
+            ? `${zone.region} Bulk Van (${zone.shortLabel})`
+            : `${zone.region} Zone (${zone.shortLabel})`,
+        address: intentSnapshot.address,
+        total: result.serverQuote.total,
+        paymentMethod: result.label,
+        paymentStatus: result.status,
+        paymentId,
+        items,
+      },
+      ['whatsapp', 'email'],
+      true
+    );
   };
 
   const handleAdvanceOrderStep = async (orderIdOrNumber: string) => {
@@ -452,7 +600,27 @@ export default function App() {
       return;
     }
     await advanceOrderStageInDb(match.id, match.currentStepIndex);
+    const nextIndex = Math.min(STAGE_METADATA.length - 1, match.currentStepIndex + 1);
+    const nextMeta = STAGE_METADATA[nextIndex];
     showToast(`Order #${match.orderNumber} updated live.`);
+    void sendOrderTrackingNotification(
+      {
+        orderNumber: match.orderNumber,
+        statusText: nextMeta.statusText,
+        recipientName: match.recipientName,
+        recipientPhone: match.recipientPhone,
+        recipientEmail: match.recipientEmail,
+        zoneName: match.zoneName,
+        address: match.address,
+        total: match.total,
+        paymentMethod: match.paymentMethod,
+        paymentStatus: match.paymentStatus,
+        paymentId: match.paymentId,
+        items: itemsByOrderId[match.id] || [],
+      },
+      ['whatsapp', 'email'],
+      true
+    );
   };
 
   const handleCancelOrder = async (orderIdOrNumber: string) => {
@@ -528,6 +696,7 @@ export default function App() {
         <CheckoutZonesView
           bag={bag}
           selectedZone={selectedZone}
+          userEmail={user?.email}
           onSelectZone={setSelectedZoneId}
           onPlaceOrder={handlePlaceOrder}
           onNavigate={navigate}
@@ -535,7 +704,10 @@ export default function App() {
       )}
 
       {activeView === 'party' && (
-        <PartyPreBookView onLockPartyOrder={handleLockPartyOrder} />
+        <PartyPreBookView
+          userEmail={user?.email}
+          onLockPartyOrder={handleLockPartyOrder}
+        />
       )}
 
       {activeView === 'track' && (
@@ -547,6 +719,26 @@ export default function App() {
           onAdvanceOrderStep={handleAdvanceOrderStep}
           onCancelOrder={handleCancelOrder}
           onCallRider={handleCallRider}
+          onSendTrackingNotification={(order, channels) =>
+            sendOrderTrackingNotification(
+              {
+                orderNumber: order.id,
+                statusText: order.statusText,
+                recipientName: order.recipientName,
+                recipientPhone: order.recipientPhone,
+                recipientEmail: order.recipientEmail,
+                zoneName: order.zoneName,
+                address: order.address,
+                total: order.total,
+                paymentMethod: order.paymentMethod,
+                paymentStatus: order.paymentStatus,
+                paymentId: order.paymentId,
+                items: order.items,
+              },
+              channels,
+              false
+            )
+          }
           onNavigate={navigate}
         />
       )}
@@ -565,10 +757,8 @@ export default function App() {
             setActiveOrderId(orderNumber);
             navigate('track');
           }}
-          onAdvanceStage={(orderId, currentStepIndex) => {
-            void advanceOrderStageInDb(orderId, currentStepIndex).then(() =>
-              showToast('Order stage updated live.')
-            );
+          onAdvanceStage={(orderId) => {
+            void handleAdvanceOrderStep(orderId);
           }}
           onMarkCodCollected={(orderId, paymentId) => {
             void handleMarkCodCollected(orderId, paymentId);
