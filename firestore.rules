@@ -1,0 +1,282 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global default-deny safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Primitive Helpers ---
+    function isValidId(id) {
+      return id is string
+        && id.size() >= 1
+        && id.size() <= 128
+        && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'rajusharma.cse201148@gmail.com'
+        || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isOptionalString(data, field, maxLen) {
+      return !(field in data) || (data[field] is string && data[field].size() <= maxLen);
+    }
+
+    function isOptionalNumber(data, field, minVal, maxVal) {
+      return !(field in data) || (data[field] is number && data[field] >= minVal && data[field] <= maxVal);
+    }
+
+    // --- Validation Blueprints ---
+    function isValidOrder(data) {
+      return data.keys().hasAll([
+          'orderNumber', 'ownerId', 'type', 'zoneId', 'zoneName', 'destinationShort',
+          'routeTitle', 'routeSummary', 'status', 'statusText', 'currentStepIndex',
+          'thermalTemp', 'riderName', 'riderInitials', 'riderVehicle', 'riderDistance',
+          'riderPhone', 'recipientName', 'recipientPhone', 'address', 'totalKg',
+          'itemCount', 'subtotal', 'discount', 'deliveryFee', 'total', 'paymentMethod',
+          'paymentStatus', 'paymentId', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'orderNumber', 'ownerId', 'type', 'zoneId', 'zoneName', 'destinationShort',
+          'routeTitle', 'routeSummary', 'status', 'statusText', 'currentStepIndex',
+          'thermalTemp', 'riderName', 'riderInitials', 'riderVehicle', 'riderDistance',
+          'riderPhone', 'recipientName', 'recipientPhone', 'address', 'totalKg',
+          'itemCount', 'subtotal', 'discount', 'deliveryFee', 'total', 'depositPaid',
+          'paymentMethod', 'paymentStatus', 'paymentId', 'eventDate', 'eventSlot',
+          'guestCount', 'createdAt', 'updatedAt'
+        ])
+        && data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 32 && data.orderNumber.matches('^[A-Z0-9-]+$')
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_-]+$')
+        && data.type in ['instant', 'party']
+        && data.zoneId is string && data.zoneId.size() >= 1 && data.zoneId.size() <= 32 && data.zoneId.matches('^[a-z0-9_-]+$')
+        && data.zoneName is string && data.zoneName.size() >= 1 && data.zoneName.size() <= 80
+        && data.destinationShort is string && data.destinationShort.size() >= 1 && data.destinationShort.size() <= 60
+        && data.routeTitle is string && data.routeTitle.size() >= 1 && data.routeTitle.size() <= 120
+        && data.routeSummary is string && data.routeSummary.size() >= 1 && data.routeSummary.size() <= 240
+        && data.status in ['confirmed', 'steaming', 'packed', 'out_for_delivery', 'delivered', 'cancelled']
+        && data.statusText is string && data.statusText.size() >= 1 && data.statusText.size() <= 120
+        && data.currentStepIndex is int && data.currentStepIndex >= 0 && data.currentStepIndex <= 4
+        && data.thermalTemp is string && data.thermalTemp.size() >= 1 && data.thermalTemp.size() <= 40
+        && data.riderName is string && data.riderName.size() >= 1 && data.riderName.size() <= 80
+        && data.riderInitials is string && data.riderInitials.size() >= 1 && data.riderInitials.size() <= 4
+        && data.riderVehicle is string && data.riderVehicle.size() >= 1 && data.riderVehicle.size() <= 32
+        && data.riderDistance is string && data.riderDistance.size() >= 1 && data.riderDistance.size() <= 60
+        && data.riderPhone is string && data.riderPhone.size() >= 6 && data.riderPhone.size() <= 24
+        && data.recipientName is string && data.recipientName.size() >= 1 && data.recipientName.size() <= 100
+        && data.recipientPhone is string && data.recipientPhone.size() >= 6 && data.recipientPhone.size() <= 24
+        && data.address is string && data.address.size() >= 4 && data.address.size() <= 300
+        && data.totalKg is number && data.totalKg > 0 && data.totalKg <= 500
+        && data.itemCount is int && data.itemCount >= 1 && data.itemCount <= 50
+        && data.subtotal is number && data.subtotal > 0 && data.subtotal <= 500000
+        && data.discount is number && data.discount >= 0 && data.discount <= 250000
+        && data.deliveryFee is number && data.deliveryFee >= 0 && data.deliveryFee <= 10000
+        && data.total is number && data.total > 0 && data.total <= 500000
+        && isOptionalNumber(data, 'depositPaid', 0, 500000)
+        && data.paymentMethod is string && data.paymentMethod.size() >= 1 && data.paymentMethod.size() <= 60
+        && data.paymentStatus in ['pending_cod', 'captured', 'partially_paid', 'refunded', 'failed']
+        && data.paymentId is string && data.paymentId.size() >= 1 && data.paymentId.size() <= 64 && data.paymentId.matches('^[a-zA-Z0-9_-]+$')
+        && isOptionalString(data, 'eventDate', 20)
+        && isOptionalString(data, 'eventSlot', 80)
+        && (!('guestCount' in data) || (data.guestCount is int && data.guestCount >= 1 && data.guestCount <= 5000))
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidOrderItem(data) {
+      return data.keys().hasAll(['dishId', 'name', 'kg', 'rate', 'lineTotal'])
+        && data.keys().hasOnly(['dishId', 'name', 'kg', 'rate', 'lineTotal'])
+        && data.dishId is string && data.dishId.size() >= 1 && data.dishId.size() <= 64 && data.dishId.matches('^[a-zA-Z0-9_-]+$')
+        && data.name is string && data.name.size() >= 1 && data.name.size() <= 100
+        && data.kg is number && data.kg > 0 && data.kg <= 250
+        && data.rate is number && data.rate > 0 && data.rate <= 5000
+        && data.lineTotal is number && data.lineTotal > 0 && data.lineTotal <= 500000;
+    }
+
+    function isValidPayment(data) {
+      return data.keys().hasAll([
+          'ownerId', 'orderId', 'orderNumber', 'gateway', 'gatewayOrderId',
+          'gatewayPaymentId', 'method', 'amount', 'currency', 'status',
+          'signatureVerified', 'receiptRef', 'customerName', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'ownerId', 'orderId', 'orderNumber', 'gateway', 'gatewayOrderId',
+          'gatewayPaymentId', 'method', 'amount', 'currency', 'status',
+          'signatureVerified', 'receiptRef', 'customerName', 'customerEmail',
+          'refundId', 'createdAt', 'updatedAt'
+        ])
+        && data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 && data.ownerId.matches('^[a-zA-Z0-9_-]+$')
+        && data.orderId is string && data.orderId.size() >= 1 && data.orderId.size() <= 64 && data.orderId.matches('^[a-zA-Z0-9_-]+$')
+        && data.orderNumber is string && data.orderNumber.size() >= 4 && data.orderNumber.size() <= 32 && data.orderNumber.matches('^[A-Z0-9-]+$')
+        && data.gateway in ['razorpay', 'sandbox_hmac', 'cod']
+        && data.gatewayOrderId is string && data.gatewayOrderId.size() >= 1 && data.gatewayOrderId.size() <= 128
+        && data.gatewayPaymentId is string && data.gatewayPaymentId.size() >= 1 && data.gatewayPaymentId.size() <= 128
+        && data.method in ['upi', 'card', 'netbanking', 'cod']
+        && data.amount is number && data.amount > 0 && data.amount <= 500000
+        && data.currency == 'INR'
+        && data.status in ['captured', 'pending_cod', 'partially_paid', 'refunded', 'failed']
+        && data.signatureVerified is bool
+        && data.receiptRef is string && data.receiptRef.size() >= 4 && data.receiptRef.size() <= 64
+        && data.customerName is string && data.customerName.size() >= 1 && data.customerName.size() <= 100
+        && isOptionalString(data, 'customerEmail', 160)
+        && isOptionalString(data, 'refundId', 128)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdmin(data) {
+      return data.keys().hasAll(['email', 'displayName', 'role', 'createdAt'])
+        && data.keys().hasOnly(['email', 'displayName', 'role', 'createdAt'])
+        && data.email is string && data.email.size() >= 3 && data.email.size() <= 160
+        && data.displayName is string && data.displayName.size() >= 1 && data.displayName.size() <= 100
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // --- Connectivity Probe ---
+    match /test/connection {
+      allow get: if true;
+      allow list, write: if false;
+    }
+
+    // --- Orders Collection (PII isolated to owner or admin) ---
+    match /orders/{orderId} {
+      allow get: if isValidId(orderId) && isVerifiedUser() && (
+        existing().ownerId == request.auth.uid || isAdmin()
+      );
+
+      allow list: if isVerifiedUser() && (
+        resource.data.ownerId == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status == 'confirmed'
+        && incoming().currentStepIndex == 0
+        && incoming().paymentStatus in ['pending_cod', 'captured', 'partially_paid']
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+
+      allow update: if isVerifiedUser()
+        && isValidId(orderId)
+        && isValidOrder(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().orderNumber == existing().orderNumber
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && (
+          (
+            isAdmin()
+            && incoming().diff(existing()).affectedKeys().hasOnly([
+              'status', 'statusText', 'currentStepIndex', 'riderDistance',
+              'thermalTemp', 'paymentStatus', 'updatedAt'
+            ])
+          )
+          || (
+            existing().ownerId == request.auth.uid
+            && existing().status == 'confirmed'
+            && existing().currentStepIndex == 0
+            && incoming().status == 'cancelled'
+            && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'statusText', 'updatedAt'])
+          )
+        );
+
+      allow delete: if false;
+
+      // Order Line Items Subcollection (Master Gate via parent order)
+      match /items/{itemId} {
+        allow get: if isValidId(orderId) && isValidId(itemId) && isVerifiedUser() && (
+          get(/databases/$(database)/documents/orders/$(orderId)).data.ownerId == request.auth.uid
+          || isAdmin()
+        );
+
+        allow list: if isVerifiedUser() && (
+          get(/databases/$(database)/documents/orders/$(orderId)).data.ownerId == request.auth.uid
+          || isAdmin()
+        );
+
+        allow create: if isVerifiedUser()
+          && isValidId(orderId)
+          && isValidId(itemId)
+          && isValidOrderItem(incoming())
+          && getAfter(/databases/$(database)/documents/orders/$(orderId)).data.ownerId == request.auth.uid;
+
+        allow update, delete: if false;
+      }
+    }
+
+    // --- Payments Ledger Collection (Immutable financial audit log) ---
+    match /payments/{paymentId} {
+      allow get: if isValidId(paymentId) && isVerifiedUser() && (
+        existing().ownerId == request.auth.uid || isAdmin()
+      );
+
+      allow list: if isVerifiedUser() && (
+        resource.data.ownerId == request.auth.uid || isAdmin()
+      );
+
+      allow create: if isVerifiedUser()
+        && isValidId(paymentId)
+        && isValidPayment(incoming())
+        && incoming().ownerId == request.auth.uid
+        && incoming().status in ['pending_cod', 'captured', 'partially_paid']
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && getAfter(/databases/$(database)/documents/orders/$(incoming().orderId)).data.ownerId == request.auth.uid;
+
+      allow update: if isAdmin()
+        && isValidId(paymentId)
+        && isValidPayment(incoming())
+        && incoming().ownerId == existing().ownerId
+        && incoming().orderId == existing().orderId
+        && incoming().orderNumber == existing().orderNumber
+        && incoming().amount == existing().amount
+        && incoming().currency == existing().currency
+        && incoming().gateway == existing().gateway
+        && incoming().gatewayOrderId == existing().gatewayOrderId
+        && incoming().gatewayPaymentId == existing().gatewayPaymentId
+        && incoming().receiptRef == existing().receiptRef
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'refundId', 'updatedAt'
+        ]);
+
+      allow delete: if false;
+    }
+
+    // --- Admins Collection (Admin-only management) ---
+    match /admins/{userId} {
+      allow get: if isValidId(userId) && isVerifiedUser() && (
+        request.auth.uid == userId || isAdmin()
+      );
+      allow list: if isAdmin();
+      allow create, update: if isAdmin()
+        && isValidId(userId)
+        && isValidAdmin(incoming())
+        && incoming().createdAt == request.time;
+      allow delete: if isAdmin() && isValidId(userId);
+    }
+  }
+}

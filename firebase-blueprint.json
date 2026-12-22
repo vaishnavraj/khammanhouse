@@ -1,0 +1,374 @@
+{
+  "entities": {
+    "Order": {
+      "title": "Order",
+      "description": "Customer farsan order or previous-day party pre-booking stored in Firestore.",
+      "type": "object",
+      "properties": {
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9-]+$",
+          "description": "Human-readable order code such as AMD-8492 or PTY-4102."
+        },
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$",
+          "description": "Firebase Auth UID of the customer who placed the order."
+        },
+        "type": {
+          "type": "string",
+          "enum": ["instant", "party"],
+          "description": "Order fulfillment type."
+        },
+        "zoneId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32,
+          "pattern": "^[a-z0-9_-]+$"
+        },
+        "zoneName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "destinationShort": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "routeTitle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "routeSummary": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240
+        },
+        "status": {
+          "type": "string",
+          "enum": ["confirmed", "steaming", "packed", "out_for_delivery", "delivered", "cancelled"]
+        },
+        "statusText": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "currentStepIndex": {
+          "type": "integer",
+          "description": "Timeline progress index from 0 to 4."
+        },
+        "thermalTemp": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "riderName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "riderInitials": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 4
+        },
+        "riderVehicle": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "riderDistance": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "riderPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24
+        },
+        "recipientName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "recipientPhone": {
+          "type": "string",
+          "minLength": 6,
+          "maxLength": 24
+        },
+        "address": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 300
+        },
+        "totalKg": {
+          "type": "number"
+        },
+        "itemCount": {
+          "type": "integer"
+        },
+        "subtotal": {
+          "type": "number"
+        },
+        "discount": {
+          "type": "number"
+        },
+        "deliveryFee": {
+          "type": "number"
+        },
+        "total": {
+          "type": "number"
+        },
+        "depositPaid": {
+          "type": "number"
+        },
+        "paymentMethod": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60
+        },
+        "paymentStatus": {
+          "type": "string",
+          "enum": ["pending_cod", "captured", "partially_paid", "refunded", "failed"]
+        },
+        "paymentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "eventDate": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "eventSlot": {
+          "type": "string",
+          "maxLength": 80
+        },
+        "guestCount": {
+          "type": "integer"
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "orderNumber",
+        "ownerId",
+        "type",
+        "zoneId",
+        "zoneName",
+        "destinationShort",
+        "routeTitle",
+        "routeSummary",
+        "status",
+        "statusText",
+        "currentStepIndex",
+        "thermalTemp",
+        "riderName",
+        "riderInitials",
+        "riderVehicle",
+        "riderDistance",
+        "riderPhone",
+        "recipientName",
+        "recipientPhone",
+        "address",
+        "totalKg",
+        "itemCount",
+        "subtotal",
+        "discount",
+        "deliveryFee",
+        "total",
+        "paymentMethod",
+        "paymentStatus",
+        "paymentId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "OrderItem": {
+      "title": "OrderItem",
+      "description": "Line item stored under an order subcollection.",
+      "type": "object",
+      "properties": {
+        "dishId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "name": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "kg": {
+          "type": "number"
+        },
+        "rate": {
+          "type": "number"
+        },
+        "lineTotal": {
+          "type": "number"
+        }
+      },
+      "required": ["dishId", "name", "kg", "rate", "lineTotal"]
+    },
+    "Payment": {
+      "title": "Payment",
+      "description": "Immutable financial transaction record tied to an order.",
+      "type": "object",
+      "properties": {
+        "ownerId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "orderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9_-]+$"
+        },
+        "orderNumber": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 32,
+          "pattern": "^[A-Z0-9-]+$"
+        },
+        "gateway": {
+          "type": "string",
+          "enum": ["razorpay", "sandbox_hmac", "cod"]
+        },
+        "gatewayOrderId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "gatewayPaymentId": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "method": {
+          "type": "string",
+          "enum": ["upi", "card", "netbanking", "cod"]
+        },
+        "amount": {
+          "type": "number"
+        },
+        "currency": {
+          "type": "string",
+          "enum": ["INR"]
+        },
+        "status": {
+          "type": "string",
+          "enum": ["captured", "pending_cod", "partially_paid", "refunded", "failed"]
+        },
+        "signatureVerified": {
+          "type": "boolean"
+        },
+        "receiptRef": {
+          "type": "string",
+          "minLength": 4,
+          "maxLength": 64
+        },
+        "customerName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "customerEmail": {
+          "type": "string",
+          "maxLength": 160
+        },
+        "refundId": {
+          "type": "string",
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "ownerId",
+        "orderId",
+        "orderNumber",
+        "gateway",
+        "gatewayOrderId",
+        "gatewayPaymentId",
+        "method",
+        "amount",
+        "currency",
+        "status",
+        "signatureVerified",
+        "receiptRef",
+        "customerName",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminUser": {
+      "title": "AdminUser",
+      "description": "Authorized kitchen and payment administrator record.",
+      "type": "object",
+      "properties": {
+        "email": {
+          "type": "string",
+          "minLength": 3,
+          "maxLength": 160
+        },
+        "displayName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time"
+        }
+      },
+      "required": ["email", "displayName", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/Order" },
+      "description": "Customer orders and party pre-bookings with real-time kitchen tracking status."
+    },
+    "/orders/{orderId}/items/{itemId}": {
+      "schema": { "$ref": "#/entities/OrderItem" },
+      "description": "Line items for each order stored in a scalable subcollection."
+    },
+    "/payments/{paymentId}": {
+      "schema": { "$ref": "#/entities/Payment" },
+      "description": "Immutable financial payment ledger linked to orders."
+    },
+    "/admins/{userId}": {
+      "schema": { "$ref": "#/entities/AdminUser" },
+      "description": "Trusted administrator access records."
+    }
+  }
+}

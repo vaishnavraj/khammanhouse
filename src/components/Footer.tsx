@@ -45,6 +45,13 @@ export function Footer({ onNavigate }: FooterProps) {
           >
             Track Order
           </button>
+          <button
+            type="button"
+            onClick={() => onNavigate('ledger')}
+            className="hover:text-primary transition-colors cursor-pointer"
+          >
+            Ledger
+          </button>
         </div>
       </div>
     </footer>

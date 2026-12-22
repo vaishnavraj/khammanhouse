@@ -15,8 +15,10 @@ import { OrderStep, TrackedOrder, ViewRoute, formatINR } from '../data/storeData
 interface OrderTrackingViewProps {
   orders: TrackedOrder[];
   activeOrderId: string;
+  isAdmin: boolean;
   onSelectOrderId: (id: string) => void;
   onAdvanceOrderStep: (id: string) => void;
+  onCancelOrder: (id: string) => void;
   onCallRider: (riderName: string, phone: string) => void;
   onNavigate: (view: ViewRoute) => void;
 }
@@ -39,8 +41,10 @@ function StepIcon({ icon, className }: { icon: OrderStep['icon']; className: str
 export function OrderTrackingView({
   orders,
   activeOrderId,
+  isAdmin,
   onSelectOrderId,
   onAdvanceOrderStep,
+  onCancelOrder,
   onCallRider,
   onNavigate,
 }: OrderTrackingViewProps) {
@@ -218,16 +222,30 @@ export function OrderTrackingView({
               </div>
 
               <div className="flex items-center gap-2">
-                {!isDelivered && (
-                  <button
-                    type="button"
-                    onClick={() => onAdvanceOrderStep(order.id)}
-                    className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant text-xs font-semibold text-primary hover:bg-surface-container cursor-pointer"
-                  >
-                    <span>Next Stage</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
-                  </button>
-                )}
+                {!isDelivered &&
+                  order.status !== 'cancelled' &&
+                  (!order.firestoreId || isAdmin) && (
+                    <button
+                      type="button"
+                      onClick={() => onAdvanceOrderStep(order.id)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm bg-surface-container-low border border-outline-variant text-xs font-semibold text-primary hover:bg-surface-container cursor-pointer"
+                    >
+                      <span>Next Stage</span>
+                      <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    </button>
+                  )}
+
+                {order.firestoreId &&
+                  order.status === 'confirmed' &&
+                  order.currentStepIndex === 0 && (
+                    <button
+                      type="button"
+                      onClick={() => onCancelOrder(order.id)}
+                      className="inline-flex items-center gap-1.5 px-3 py-2 rounded-sm border border-error/40 text-xs font-semibold text-error hover:bg-error-container cursor-pointer"
+                    >
+                      <span>Cancel</span>
+                    </button>
+                  )}
 
                 <button
                   type="button"
@@ -362,6 +380,25 @@ export function OrderTrackingView({
                   {formatINR(order.total - order.depositPaid)}
                 </span>{' '}
                 payable at hot-tray handover.
+              </p>
+            )}
+            {order.paymentStatus && (
+              <p className="text-xs text-on-surface-variant pt-1">
+                Payment status:{' '}
+                <span
+                  className={`font-semibold ${
+                    order.paymentStatus === 'captured'
+                      ? 'text-success'
+                      : order.paymentStatus === 'refunded'
+                      ? 'text-error'
+                      : 'text-primary'
+                  }`}
+                >
+                  {order.paymentStatus.replace(/_/g, ' ')}
+                </span>
+                {order.paymentId ? (
+                  <span className="font-mono ml-1">({order.paymentId})</span>
+                ) : null}
               </p>
             )}
           </div>

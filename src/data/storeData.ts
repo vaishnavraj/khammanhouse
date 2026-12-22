@@ -52,12 +52,14 @@ export interface OrderStep {
 
 export interface TrackedOrder {
   id: string;
+  firestoreId?: string;
   type: OrderType;
   zoneId: string;
   zoneName: string;
   destinationShort: string;
   routeTitle: string;
   routeSummary: string;
+  status?: 'confirmed' | 'steaming' | 'packed' | 'out_for_delivery' | 'delivered' | 'cancelled';
   statusText: string;
   currentStepIndex: number; // 0..4
   thermalTemp: string;
@@ -76,6 +78,8 @@ export interface TrackedOrder {
   total: number;
   depositPaid?: number;
   paymentMethod: string;
+  paymentStatus?: 'pending_cod' | 'captured' | 'partially_paid' | 'refunded' | 'failed';
+  paymentId?: string;
   eventDate?: string;
   eventSlot?: string;
   guestCount?: number;
@@ -83,7 +87,7 @@ export interface TrackedOrder {
   steps: OrderStep[];
 }
 
-export type ViewRoute = 'shop' | 'party' | 'checkout' | 'track';
+export type ViewRoute = 'shop' | 'party' | 'checkout' | 'track' | 'ledger';
 
 export const DISHES: Dish[] = [
   {

@@ -16,6 +16,7 @@ const NAV_ITEMS: { id: ViewRoute; label: string }[] = [
   { id: 'party', label: 'Party Pre-Book' },
   { id: 'checkout', label: 'Ahmedabad Zones' },
   { id: 'track', label: 'Track Order' },
+  { id: 'ledger', label: 'Ledger' },
 ];
 
 export function Header({
